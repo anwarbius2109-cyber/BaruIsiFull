@@ -32,58 +32,81 @@
     <div class="absolute bottom-[-120px] right-[-120px] w-[400px] h-[400px] bg-pink-200/20 rounded-full blur-3xl"></div>
   </div>
 
-  <!-- NAVBAR RAPI -->
-  <header class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur border-b border-amber-100 shadow-sm z-50">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center gap-4">
-      <a href="#beranda" onclick="bukaBagian('beranda', true)" class="flex items-center gap-2.5 shrink-0">
-        <img src="assets/logo/MSA H.png" alt="MSA Invitation" class="w-8 h-8 object-contain">
-        <span class="logo-font font-bold text-base md:text-xl text-gray-900">MSA Invitation</span>
-      </a>
+  <!-- FLOATING NAVBAR MELAYANG DI TENGAH -->
+  <header class="floating-nav-wrap">
+    <div class="floating-nav">
+      <!-- LOGO -->
+      <button type="button" onclick="bukaBagian('beranda', true)" class="flex items-center gap-2 shrink-0 text-left">
+        <img src="assets/logo/MSA H.png" alt="MSA Invitation" class="w-7 h-7 object-contain">
+        <span class="logo-font font-bold text-base md:text-lg text-gray-900">MSA Invitation</span>
+      </button>
 
-      <nav class="hidden lg:flex items-center gap-5 text-sm">
-        <button type="button" data-menu="beranda" onclick="bukaBagian('beranda', true)" class="nav-link menu-active">Beranda</button>
-        <button type="button" data-menu="katalog" onclick="bukaBagian('katalog-section', true)" class="nav-link">Tema</button>
-        <button type="button" data-menu="paket" onclick="bukaBagian('paket', true)" class="nav-link">Paket</button>
-        <button type="button" data-menu="porto" onclick="bukaBagian('porto', true)" class="nav-link">Porto</button>
-        <button type="button" data-menu="reseller" onclick="bukaBagian('reseller', true)" class="nav-link">Reseller</button>
-        <button type="button" data-menu="blog" onclick="bukaBagian('blog', true)" class="nav-link">Blog</button>
-        <button type="button" data-menu="kontak" onclick="bukaBagian('kontak', true)" class="nav-link">Kontak</button>
-        <a href="https://wa.me/6281261233730" target="_blank" rel="noopener"
-           class="bg-black text-white px-4 py-2 rounded-full font-semibold hover:bg-gray-800 transition">
-          Order
-        </a>
+      <!-- MENU DESKTOP (KAPSUL TENGAH) -->
+      <nav class="hidden md:flex items-center gap-1">
+        <button type="button" data-menu="beranda" onclick="bukaBagian('beranda', true)" class="nav-pill menu-active">Beranda</button>
+        <button type="button" data-menu="katalog" onclick="bukaBagian('katalog-section', true)" class="nav-pill">Tema</button>
+        <button type="button" data-menu="paket" onclick="bukaBagian('paket', true)" class="nav-pill">Paket</button>
+        <button type="button" data-menu="porto" onclick="bukaBagian('porto', true)" class="nav-pill">Porto</button>
+        <button type="button" data-menu="reseller" onclick="bukaBagian('reseller', true)" class="nav-pill">Reseller</button>
+        <button type="button" data-menu="lainnya" onclick="toggleMoreMenu()" class="nav-pill flex items-center gap-1">
+          <span>Lainnya</span>
+          <i class="fas fa-chevron-down text-[10px]"></i>
+        </button>
       </nav>
 
-      <button id="menuBtn" type="button" aria-label="Menu" class="lg:hidden text-2xl text-gray-800 px-2 py-1">
-        ☰
-      </button>
+      <!-- KANAN: ORDER & TOMBOL MOBILE -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="https://wa.me/6281261233730" target="_blank" rel="noopener"
+           class="bg-gray-900 text-amber-300 text-xs md:text-sm px-4 py-2 rounded-full font-semibold hover:bg-black transition shadow-sm">
+          Order
+        </a>
+        <button id="menuBtn" type="button" aria-label="Buka Menu"
+                class="md:hidden w-9 h-9 rounded-full bg-amber-100/80 text-gray-900 flex items-center justify-center text-base">
+          ☰
+        </button>
+      </div>
     </div>
 
-    <!-- MOBILE / TABLET MENU -->
-    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 py-4 space-y-2 text-sm">
-      <button type="button" onclick="bukaBagian('beranda', true); tutupMenu();" class="block w-full text-left py-1.5 text-gray-700 hover:text-black">Beranda</button>
-      <button type="button" onclick="bukaBagian('katalog-section', true); tutupMenu();" class="block w-full text-left py-1.5 text-gray-700 hover:text-black">Tema / Katalog</button>
-      <button type="button" onclick="bukaBagian('paket', true); tutupMenu();" class="block w-full text-left py-1.5 text-gray-700 hover:text-black">Paket Harga</button>
-      <button type="button" onclick="bukaBagian('porto', true); tutupMenu();" class="block w-full text-left py-1.5 text-gray-700 hover:text-black">Portfolio</button>
-      <button type="button" onclick="bukaBagian('reseller', true); tutupMenu();" class="block w-full text-left py-1.5 text-gray-700 hover:text-black">Program Reseller</button>
-      <button type="button" onclick="bukaBagian('blog', true); tutupMenu();" class="block w-full text-left py-1.5 text-gray-700 hover:text-black">Artikel / Blog</button>
-      <button type="button" onclick="bukaBagian('tentang', true); tutupMenu();" class="block w-full text-left py-1.5 text-gray-700 hover:text-black">Tentang Kami</button>
-      <button type="button" onclick="bukaBagian('kontak', true); tutupMenu();" class="block w-full text-left py-1.5 text-gray-700 hover:text-black">Kontak</button>
-      <button type="button" onclick="bukaBagian('legal', true); tutupMenu();" class="block w-full text-left py-1.5 text-gray-700 hover:text-black">Kebijakan Privasi &amp; Disclaimer</button>
-      <a href="https://wa.me/6281261233730" target="_blank" rel="noopener"
-         class="block text-center bg-black text-white py-2.5 rounded-full font-semibold mt-2">
-        Order via WhatsApp
-      </a>
+    <!-- DROPDOWN DESKTOP ("LAINNYA") -->
+    <div id="moreMenu" class="hidden floating-dropdown max-w-xs mr-auto md:mr-[calc(50%-440px)] ml-auto">
+      <div class="grid grid-cols-1 gap-1 text-sm">
+        <button type="button" onclick="bukaBagian('shopee', true); tutupSemuaDropdown();" class="text-left px-3 py-2 rounded-xl hover:bg-amber-50 text-gray-700 font-medium">🛒 Toko Shopee</button>
+        <button type="button" onclick="bukaBagian('pulsa', true); tutupSemuaDropdown();" class="text-left px-3 py-2 rounded-xl hover:bg-amber-50 text-gray-700 font-medium">📱 Agen Pulsa &amp; PPOB</button>
+        <button type="button" onclick="bukaBagian('blog', true); tutupSemuaDropdown();" class="text-left px-3 py-2 rounded-xl hover:bg-amber-50 text-gray-700 font-medium">📝 Artikel &amp; Tips</button>
+        <button type="button" onclick="bukaBagian('tentang', true); tutupSemuaDropdown();" class="text-left px-3 py-2 rounded-xl hover:bg-amber-50 text-gray-700 font-medium">🏢 Tentang Kami</button>
+        <button type="button" onclick="bukaBagian('kontak', true); tutupSemuaDropdown();" class="text-left px-3 py-2 rounded-xl hover:bg-amber-50 text-gray-700 font-medium">📞 Kontak</button>
+        <button type="button" onclick="bukaBagian('legal', true); tutupSemuaDropdown();" class="text-left px-3 py-2 rounded-xl hover:bg-amber-50 text-gray-700 font-medium">⚖️ Privasi &amp; Disclaimer</button>
+      </div>
+    </div>
+
+    <!-- DROPDOWN MOBILE -->
+    <div id="mobileMenu" class="hidden md:hidden floating-dropdown">
+      <div class="grid grid-cols-2 gap-2 text-sm">
+        <button type="button" onclick="bukaBagian('beranda', true); tutupSemuaDropdown();" class="text-left px-3 py-2.5 rounded-xl bg-amber-50/70 font-medium text-gray-800">🏠 Beranda</button>
+        <button type="button" onclick="bukaBagian('katalog-section', true); tutupSemuaDropdown();" class="text-left px-3 py-2.5 rounded-xl bg-amber-50/70 font-medium text-gray-800">💌 Tema</button>
+        <button type="button" onclick="bukaBagian('paket', true); tutupSemuaDropdown();" class="text-left px-3 py-2.5 rounded-xl bg-amber-50/70 font-medium text-gray-800">💎 Paket Harga</button>
+        <button type="button" onclick="bukaBagian('porto', true); tutupSemuaDropdown();" class="text-left px-3 py-2.5 rounded-xl bg-amber-50/70 font-medium text-gray-800">🖼️ Portfolio</button>
+        <button type="button" onclick="bukaBagian('reseller', true); tutupSemuaDropdown();" class="text-left px-3 py-2.5 rounded-xl bg-amber-50/70 font-medium text-gray-800">🤝 Reseller</button>
+        <button type="button" onclick="bukaBagian('shopee', true); tutupSemuaDropdown();" class="text-left px-3 py-2.5 rounded-xl bg-amber-50/70 font-medium text-gray-800">🛒 Shopee</button>
+        <button type="button" onclick="bukaBagian('pulsa', true); tutupSemuaDropdown();" class="text-left px-3 py-2.5 rounded-xl bg-amber-50/70 font-medium text-gray-800">📱 Agen Pulsa</button>
+        <button type="button" onclick="bukaBagian('blog', true); tutupSemuaDropdown();" class="text-left px-3 py-2.5 rounded-xl bg-amber-50/70 font-medium text-gray-800">📝 Artikel</button>
+        <button type="button" onclick="bukaBagian('tentang', true); tutupSemuaDropdown();" class="text-left px-3 py-2.5 rounded-xl bg-amber-50/70 font-medium text-gray-800">🏢 Tentang Kami</button>
+        <button type="button" onclick="bukaBagian('kontak', true); tutupSemuaDropdown();" class="text-left px-3 py-2.5 rounded-xl bg-amber-50/70 font-medium text-gray-800">📞 Kontak</button>
+      </div>
+      <button type="button" onclick="bukaBagian('legal', true); tutupSemuaDropdown();"
+              class="w-full mt-2 text-center py-2 text-xs text-gray-500 hover:text-gray-800">
+        Kebijakan Privasi &amp; Disclaimer
+      </button>
     </div>
   </header>
 
-  <!-- BAGIAN AWAL YANG LANGSUNG TAMPIL: BERANDA + FITUR + TEMA -->
+  <!-- BAGIAN AWAL (LANGSUNG TAMPIL SAMPAI TEMA) -->
   <div id="bagian-awal">
     <!-- 1. BERANDA -->
-    <section id="beranda" class="relative overflow-hidden pt-20">
+    <section id="beranda" class="relative overflow-hidden pt-24">
       <div class="absolute top-20 right-0 w-96 h-96 bg-amber-200/30 blur-3xl rounded-full pointer-events-none"></div>
 
-      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-14 lg:py-24">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-12 lg:py-20">
         <div class="grid lg:grid-cols-2 gap-14 items-center">
           <div data-aos="fade-right" class="flex flex-col items-center lg:items-start text-center lg:text-left">
             <span class="inline-flex items-center gap-2 bg-amber-100 text-amber-700 px-4 py-2 rounded-full text-sm font-semibold mb-5">
@@ -150,7 +173,7 @@
     </section>
 
     <!-- FITUR A-Z -->
-    <section class="pt-14 pb-10" data-aos="fade-up">
+    <section class="pt-12 pb-10" data-aos="fade-up">
       <div class="max-w-6xl mx-auto px-4">
         <h2 class="text-3xl md:text-4xl font-semibold text-center mb-12 max-w-3xl mx-auto leading-snug">
           <span class="text-gradient">MSA Invitation</span> menyediakan
@@ -210,7 +233,7 @@
     </section>
 
     <!-- 2. TEMA / KATALOG UNDANGAN -->
-    <section id="katalog-section" class="pt-12 pb-14">
+    <section id="katalog-section" class="pt-12 pb-16">
       <div class="text-center py-8 px-4">
         <h2 class="text-3xl md:text-4xl font-bold">Pilih Tema Undangan Kamu</h2>
         <p class="text-gray-500 mt-2">Klik preview untuk lihat demo</p>
@@ -234,19 +257,32 @@
         <div id="katalog"></div>
       </div>
 
-      <!-- PINTASAN MENU LAIN -->
+      <!-- NAVIGASI CEPAT KE BAGIAN LAIN -->
       <div class="max-w-6xl mx-auto px-4 pt-6 flex flex-wrap justify-center gap-2.5 text-xs md:text-sm">
-        <button type="button" onclick="bukaBagian('paket', true)" class="px-4 py-2 rounded-full bg-white/85 border border-amber-200 text-gray-800 font-semibold hover:bg-amber-100">Lihat Paket Harga</button>
-        <button type="button" onclick="bukaBagian('porto', true)" class="px-4 py-2 rounded-full bg-white/85 border border-amber-200 text-gray-800 font-semibold hover:bg-amber-100">Lihat Portfolio</button>
-        <button type="button" onclick="bukaBagian('reseller', true)" class="px-4 py-2 rounded-full bg-white/85 border border-amber-200 text-gray-800 font-semibold hover:bg-amber-100">Program Reseller</button>
-        <button type="button" onclick="tampilkanSemuaBagian()" class="px-4 py-2 rounded-full bg-gray-900 text-white font-semibold hover:bg-gray-800">Tampilkan Semua Bagian</button>
+        <button type="button" onclick="bukaBagian('paket', true)" class="px-4 py-2 rounded-full bg-white/90 border border-amber-200 text-gray-800 font-semibold hover:bg-amber-100">Lihat Paket Harga</button>
+        <button type="button" onclick="bukaBagian('porto', true)" class="px-4 py-2 rounded-full bg-white/90 border border-amber-200 text-gray-800 font-semibold hover:bg-amber-100">Lihat Portfolio</button>
+        <button type="button" onclick="bukaBagian('reseller', true)" class="px-4 py-2 rounded-full bg-white/90 border border-amber-200 text-gray-800 font-semibold hover:bg-amber-100">Program Reseller</button>
+        <button type="button" onclick="tampilkanSemuaBagian()" class="px-4 py-2 rounded-full bg-gray-900 text-amber-300 font-semibold hover:bg-black">Tampilkan Semua</button>
       </div>
     </section>
   </div>
 
+  <!-- BAR KEMBALI KE BERANDA (MUNCUL SAAT MEMBUKA MENU SELAIN BERANDA/TEMA) -->
+  <div id="barKembali" class="hidden pt-24 px-4">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 bg-white/80 backdrop-blur px-5 py-3 rounded-2xl border border-amber-100 shadow-sm">
+      <button type="button" onclick="bukaBagian('beranda', true)" class="text-sm font-semibold text-amber-700 hover:text-amber-900 flex items-center gap-2">
+        <i class="fas fa-arrow-left"></i>
+        <span>Kembali ke Beranda &amp; Tema</span>
+      </button>
+      <button type="button" onclick="tampilkanSemuaBagian()" class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-gray-900 text-white hover:bg-black">
+        Tampilkan Semua Bagian
+      </button>
+    </div>
+  </div>
+
   <!-- BAGIAN TERSEMBUNYI DI AWAL (MUNCUL SAAT MENU DIKLIK) -->
   <div id="bagian-lanjutan" class="hidden">
-    <!-- 3. PAKET HARGA -->
+    <!-- 3. PAKET HARGA + TESTIMONI -->
     <section id="paket" data-aos="fade-up">
       <div class="max-w-7xl mx-auto px-4">
         <div class="text-center mb-16">
@@ -380,46 +416,40 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- TESTIMONI -->
-    <section id="testimoni" class="py-20 bg-gradient-to-b from-white to-gray-50" data-aos="fade-up">
-      <div class="max-w-6xl mx-auto px-4">
-        <div class="text-center mb-14">
-          <span class="inline-block px-4 py-2 rounded-full bg-black text-white text-sm font-medium">Testimoni Customer</span>
-          <h2 class="text-4xl md:text-5xl font-bold mt-6 mb-4">Apa Kata Mereka?</h2>
-          <p class="text-gray-500 max-w-2xl mx-auto">Kepuasan customer adalah prioritas utama kami ✨</p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="bg-white rounded-3xl p-8 shadow-lg border border-gray-100 hover:-translate-y-2 hover:shadow-xl transition">
-            <div class="text-yellow-400 text-xl mb-4">★★★★★</div>
-            <p class="text-gray-600 leading-relaxed mb-6">“Pelayanannya cepat banget, desain undangannya juga elegan dan premium. Recommended!”</p>
-            <h3 class="font-semibold">Siti &amp; Rizky</h3>
-            <p class="text-sm text-gray-400">Wedding Invitation</p>
+        <!-- TESTIMONI DI BAWAH PAKET -->
+        <div class="mt-20 pt-14 border-t border-gray-200/80">
+          <div class="text-center mb-12">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-black text-white text-xs font-medium">Testimoni Customer</span>
+            <h3 class="text-3xl md:text-4xl font-bold mt-4">Apa Kata Mereka?</h3>
           </div>
-
-          <div class="bg-white rounded-3xl p-8 shadow-lg border border-gray-100 hover:-translate-y-2 hover:shadow-xl transition">
-            <div class="text-yellow-400 text-xl mb-4">★★★★★</div>
-            <p class="text-gray-600 leading-relaxed mb-6">“Banyak pilihan tema dan admin sangat ramah membantu revisi. Hasilnya melebihi ekspektasi.”</p>
-            <h3 class="font-semibold">Nabila Family</h3>
-            <p class="text-sm text-gray-400">Aqiqah Invitation</p>
-          </div>
-
-          <div class="bg-white rounded-3xl p-8 shadow-lg border border-gray-100 hover:-translate-y-2 hover:shadow-xl transition">
-            <div class="text-yellow-400 text-xl mb-4">★★★★★</div>
-            <p class="text-gray-600 leading-relaxed mb-6">“Tampilannya modern, mobile friendly, dan proses pengerjaannya sangat cepat.”</p>
-            <h3 class="font-semibold">Andi Pratama</h3>
-            <p class="text-sm text-gray-400">Khitan Invitation</p>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-3xl p-7 shadow-sm border border-gray-100">
+              <div class="text-yellow-400 text-lg mb-3">★★★★★</div>
+              <p class="text-sm text-gray-600 leading-relaxed mb-5">“Pelayanannya cepat banget, desain undangannya juga elegan dan premium. Recommended!”</p>
+              <h4 class="font-semibold text-sm">Siti &amp; Rizky</h4>
+              <p class="text-xs text-gray-400">Wedding Invitation</p>
+            </div>
+            <div class="bg-white rounded-3xl p-7 shadow-sm border border-gray-100">
+              <div class="text-yellow-400 text-lg mb-3">★★★★★</div>
+              <p class="text-sm text-gray-600 leading-relaxed mb-5">“Banyak pilihan tema dan admin sangat ramah membantu revisi. Hasilnya melebihi ekspektasi.”</p>
+              <h4 class="font-semibold text-sm">Nabila Family</h4>
+              <p class="text-xs text-gray-400">Aqiqah Invitation</p>
+            </div>
+            <div class="bg-white rounded-3xl p-7 shadow-sm border border-gray-100">
+              <div class="text-yellow-400 text-lg mb-3">★★★★★</div>
+              <p class="text-sm text-gray-600 leading-relaxed mb-5">“Tampilannya modern, mobile friendly, dan proses pengerjaannya sangat cepat.”</p>
+              <h4 class="font-semibold text-sm">Andi Pratama</h4>
+              <p class="text-xs text-gray-400">Khitan Invitation</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 4. PORTOFOLIO -->
-    <section id="porto" class="max-w-6xl mx-auto px-4 py-16" data-aos="fade-up">
-      <h2 class="text-2xl font-bold text-center mb-10">Portfolio Kami</h2>
+    <section id="porto" class="max-w-6xl mx-auto px-4 py-14" data-aos="fade-up">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-3">Portfolio Kami</h2>
       <p class="text-center max-w-2xl mx-auto opacity-80">Hasil Undangan Digital Yang Kami Buat Dengan Sepenuh Hati</p>
 
       <div class="flex flex-col items-center mt-5 mb-10">
@@ -433,15 +463,15 @@
       <div id="portoList"></div>
 
       <div class="flex justify-center items-center gap-3 mt-8">
-        <button id="prevPorto" type="button" class="px-4 py-2 rounded-full border hover:bg-gray-100 transition">← Prev</button>
+        <button id="prevPorto" type="button" class="px-4 py-2 rounded-full border bg-white hover:bg-gray-100 transition">← Prev</button>
         <span id="pageInfo" class="text-sm font-medium"></span>
-        <button id="nextPorto" type="button" class="px-4 py-2 rounded-full border hover:bg-gray-100 transition">Next →</button>
+        <button id="nextPorto" type="button" class="px-4 py-2 rounded-full border bg-white hover:bg-gray-100 transition">Next →</button>
       </div>
     </section>
 
     <!-- 5. PROGRAM RESELLER -->
-    <section id="reseller" class="py-20 px-4 bg-[#FFF3DF]/80 border-y border-amber-100" data-aos="fade-up">
-      <div class="max-w-6xl mx-auto">
+    <section id="reseller" class="py-16 px-4" data-aos="fade-up">
+      <div class="max-w-6xl mx-auto info-panel p-8 md:p-12">
         <div class="grid lg:grid-cols-2 gap-12 items-center">
           <div class="order-1">
             <img src="assets/reseller.png" alt="Gabung Menjadi Reseller Undangan Website"
@@ -488,9 +518,9 @@
       </div>
     </section>
 
-    <!-- SHOPEE -->
-    <section id="shopee" class="py-20" data-aos="fade-up">
-      <div class="max-w-6xl mx-auto px-6">
+    <!-- 6. SHOPEE -->
+    <section id="shopee" class="py-16 px-4" data-aos="fade-up">
+      <div class="max-w-6xl mx-auto info-panel p-8 md:p-12">
         <div class="grid lg:grid-cols-2 gap-12 items-center">
           <div class="order-1">
             <img src="assets/MSA.COM.png" alt="MSA Invitation Shopee"
@@ -517,9 +547,9 @@
       </div>
     </section>
 
-    <!-- AGEN PULSA & PPOB -->
-    <section id="pulsa" class="py-20 bg-white" data-aos="fade-up">
-      <div class="max-w-6xl mx-auto px-4">
+    <!-- 7. AGEN PULSA & PPOB -->
+    <section id="pulsa" class="py-16 px-4" data-aos="fade-up">
+      <div class="max-w-6xl mx-auto info-panel p-8 md:p-12">
         <div class="grid lg:grid-cols-2 gap-10 items-center">
           <div class="order-1">
             <img src="assets/Open Reseller.png" alt="CPS Reload" class="w-full max-w-md mx-auto rounded-3xl shadow-2xl">
@@ -547,8 +577,8 @@
       </div>
     </section>
 
-    <!-- 6. ARTIKEL / BLOG -->
-    <section id="blog" class="py-20 px-4" data-aos="fade-up">
+    <!-- 8. ARTIKEL / BLOG -->
+    <section id="blog" class="py-16 px-4" data-aos="fade-up">
       <div class="max-w-6xl mx-auto">
         <div class="text-center mb-12">
           <span class="inline-block px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-3">Artikel &amp; Panduan</span>
@@ -584,41 +614,42 @@
       </div>
     </section>
 
-    <!-- 7. TENTANG KAMI & 8. KONTAK -->
-    <section id="tentang" class="py-16 px-4 bg-white/75" data-aos="fade-up">
-      <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8">
-        <div class="info-panel p-8">
-          <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-3">Tentang Kami</span>
-          <h2 class="text-3xl font-bold text-gray-900 mb-4">MSA Invitation</h2>
-          <p class="text-sm text-gray-600 leading-relaxed mb-4">
-            MSA Invitation hadir untuk membantu calon pengantin, keluarga, dan penyelenggara acara menghadirkan undangan website digital yang rapi, cepat diakses, dan mudah dibagikan.
-          </p>
-          <p class="text-sm text-gray-600 leading-relaxed">
-            Dengan dukungan berbagai pilihan tema dan fitur seperti RSVP, ucapan, galeri, serta Google Maps, kami mendampingi proses pemesanan hingga siap dibagikan.
-          </p>
-        </div>
-
-        <div id="kontak" class="info-panel p-8">
-          <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-3">Kontak</span>
-          <h2 class="text-3xl font-bold text-gray-900 mb-4">Hubungi Tim Kami</h2>
-          <p class="text-sm text-gray-600 leading-relaxed mb-5">
-            Ada pertanyaan seputar paket harga, ketersediaan tema, program reseller, atau revisi? Hubungi kami melalui kanal resmi:
-          </p>
-          <div class="space-y-2.5 text-sm text-gray-700 mb-6">
-            <div><i class="fab fa-whatsapp text-green-600 mr-2"></i> WhatsApp: <strong>+62 812-6123-3730</strong></div>
-            <div><i class="fas fa-clock text-amber-600 mr-2"></i> Jam Layanan: Setiap hari, 08.00 – 22.00 WIB</div>
-          </div>
-          <a href="https://wa.me/6281261233730" target="_blank" rel="noopener"
-             class="inline-block px-6 py-3 rounded-xl bg-black text-white text-sm font-semibold hover:bg-gray-800">
-            Chat WhatsApp Sekarang
-          </a>
-        </div>
+    <!-- 9. TENTANG KAMI -->
+    <section id="tentang" class="py-16 px-4" data-aos="fade-up">
+      <div class="max-w-4xl mx-auto info-panel p-8 md:p-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-3">Tentang Kami</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">MSA Invitation</h2>
+        <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">
+          MSA Invitation hadir untuk membantu calon pengantin, keluarga, dan penyelenggara acara menghadirkan undangan website digital yang rapi, cepat diakses, dan mudah dibagikan.
+        </p>
+        <p class="text-sm md:text-base text-gray-600 leading-relaxed">
+          Dengan dukungan berbagai pilihan tema dan fitur seperti RSVP, ucapan, galeri, serta Google Maps, kami mendampingi proses pemesanan hingga siap dibagikan ke tamu undangan.
+        </p>
       </div>
     </section>
 
-    <!-- 9. KEBIJAKAN PRIVASI & 10. DISCLAIMER -->
+    <!-- 10. KONTAK -->
+    <section id="kontak" class="py-16 px-4" data-aos="fade-up">
+      <div class="max-w-4xl mx-auto info-panel p-8 md:p-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-3">Kontak</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Hubungi Tim Kami</h2>
+        <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-6">
+          Ada pertanyaan seputar paket harga, ketersediaan tema, program reseller, atau revisi? Hubungi kami melalui kanal resmi berikut:
+        </p>
+        <div class="space-y-3 text-sm md:text-base text-gray-700 mb-6">
+          <div><i class="fab fa-whatsapp text-green-600 mr-2"></i> WhatsApp: <strong>+62 812-6123-3730</strong></div>
+          <div><i class="fas fa-clock text-amber-600 mr-2"></i> Jam Layanan: Setiap hari, 08.00 – 22.00 WIB</div>
+        </div>
+        <a href="https://wa.me/6281261233730" target="_blank" rel="noopener"
+           class="inline-block px-6 py-3.5 rounded-xl bg-black text-white text-sm font-semibold hover:bg-gray-800">
+          Chat WhatsApp Sekarang
+        </a>
+      </div>
+    </section>
+
+    <!-- 11. KEBIJAKAN PRIVASI & DISCLAIMER -->
     <section id="legal" class="py-16 px-4">
-      <div class="max-w-5xl mx-auto info-panel p-8">
+      <div class="max-w-4xl mx-auto info-panel p-8 md:p-10">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div>
             <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-2">Informasi Legal</span>
@@ -662,8 +693,12 @@
   <script>
     AOS.init({ once: true, duration: 700 });
 
+    const bagianAwal = document.getElementById('bagian-awal');
+    const barKembali = document.getElementById('barKembali');
     const bagianLanjutan = document.getElementById('bagian-lanjutan');
     const allExtraSections = bagianLanjutan ? Array.from(bagianLanjutan.children) : [];
+    const moreMenu = document.getElementById('moreMenu');
+    const mobileMenu = document.getElementById('mobileMenu');
 
     function setActiveMenu(targetId) {
       const mapMenu = {
@@ -672,11 +707,15 @@
         'paket': 'paket',
         'porto': 'porto',
         'reseller': 'reseller',
-        'blog': 'blog',
-        'kontak': 'kontak'
+        'shopee': 'lainnya',
+        'pulsa': 'lainnya',
+        'blog': 'lainnya',
+        'tentang': 'lainnya',
+        'kontak': 'lainnya',
+        'legal': 'lainnya'
       };
       const activeKey = mapMenu[targetId] || 'beranda';
-      document.querySelectorAll('.nav-link[data-menu]').forEach(btn => {
+      document.querySelectorAll('.nav-pill[data-menu]').forEach(btn => {
         btn.classList.toggle('menu-active', btn.getAttribute('data-menu') === activeKey);
       });
     }
@@ -684,54 +723,72 @@
     function bukaBagian(targetId, scrollKeTarget = false) {
       setActiveMenu(targetId);
 
-      // Jika klik Beranda atau Tema, sembunyikan bagian lanjutan agar kembali ringkas sampai tema
       if (targetId === 'beranda' || targetId === 'katalog-section') {
+        if (bagianAwal) bagianAwal.classList.remove('hidden');
+        if (barKembali) barKembali.classList.add('hidden');
         if (bagianLanjutan) bagianLanjutan.classList.add('hidden');
+
+        if (typeof AOS !== 'undefined') AOS.refreshHard();
+
         const el = document.getElementById(targetId);
         if (el && scrollKeTarget) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (targetId === 'beranda') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         }
         return;
       }
 
-      // Tampilkan bagian lanjutan, lalu tampilkan hanya section yang dipilih
+      // Sembunyikan bagian awal agar menu yang dipilih langsung muncul di atas
+      if (bagianAwal) bagianAwal.classList.add('hidden');
+      if (barKembali) barKembali.classList.remove('hidden');
       if (bagianLanjutan) bagianLanjutan.classList.remove('hidden');
+
       allExtraSections.forEach(sec => {
-        const containsTarget = sec.id === targetId || sec.querySelector('#' + targetId) !== null;
-        sec.classList.toggle('hidden', !containsTarget);
+        sec.classList.toggle('hidden', sec.id !== targetId);
       });
 
-      if (typeof AOS !== 'undefined') {
-        AOS.refreshHard();
-      }
+      if (typeof AOS !== 'undefined') AOS.refreshHard();
 
-      const targetEl = document.getElementById(targetId);
-      if (targetEl && scrollKeTarget) {
-        setTimeout(() => {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 60);
+      if (scrollKeTarget) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
 
     function tampilkanSemuaBagian() {
+      if (bagianAwal) bagianAwal.classList.remove('hidden');
+      if (barKembali) barKembali.classList.add('hidden');
       if (bagianLanjutan) bagianLanjutan.classList.remove('hidden');
       allExtraSections.forEach(sec => sec.classList.remove('hidden'));
       if (typeof AOS !== 'undefined') AOS.refreshHard();
-      const firstExtra = document.getElementById('paket');
-      if (firstExtra) firstExtra.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const paketEl = document.getElementById('paket');
+      if (paketEl) paketEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function toggleMoreMenu() {
+      if (moreMenu) moreMenu.classList.toggle('hidden');
+    }
+
+    function tutupSemuaDropdown() {
+      if (moreMenu) moreMenu.classList.add('hidden');
+      if (mobileMenu) mobileMenu.classList.add('hidden');
     }
 
     const menuBtn = document.getElementById('menuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
     if (menuBtn && mobileMenu) {
       menuBtn.addEventListener('click', () => {
         mobileMenu.classList.toggle('hidden');
       });
     }
 
-    function tutupMenu() {
-      if (mobileMenu) mobileMenu.classList.add('hidden');
-    }
+    document.addEventListener('click', (e) => {
+      const header = document.querySelector('header');
+      if (header && !header.contains(e.target)) {
+        tutupSemuaDropdown();
+      }
+    });
 
     function switchLegal(tab) {
       const panelPrivasi = document.getElementById('panelPrivasi');

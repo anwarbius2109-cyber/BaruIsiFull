@@ -35,19 +35,19 @@
   <!-- NAVBAR RAPI -->
   <header class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur border-b border-amber-100 shadow-sm z-50">
     <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center gap-4">
-      <a href="#beranda" class="flex items-center gap-2.5 shrink-0">
+      <a href="#beranda" onclick="bukaBagian('beranda', true)" class="flex items-center gap-2.5 shrink-0">
         <img src="assets/logo/MSA H.png" alt="MSA Invitation" class="w-8 h-8 object-contain">
         <span class="logo-font font-bold text-base md:text-xl text-gray-900">MSA Invitation</span>
       </a>
 
       <nav class="hidden lg:flex items-center gap-5 text-sm">
-        <a href="#beranda" class="nav-link">Beranda</a>
-        <a href="#katalog-section" class="nav-link">Katalog</a>
-        <a href="#paket" class="nav-link">Paket</a>
-        <a href="#porto" class="nav-link">Porto</a>
-        <a href="#reseller" class="nav-link">Reseller</a>
-        <a href="#blog" class="nav-link">Blog</a>
-        <a href="#kontak" class="nav-link">Kontak</a>
+        <button type="button" data-menu="beranda" onclick="bukaBagian('beranda', true)" class="nav-link menu-active">Beranda</button>
+        <button type="button" data-menu="katalog" onclick="bukaBagian('katalog-section', true)" class="nav-link">Tema</button>
+        <button type="button" data-menu="paket" onclick="bukaBagian('paket', true)" class="nav-link">Paket</button>
+        <button type="button" data-menu="porto" onclick="bukaBagian('porto', true)" class="nav-link">Porto</button>
+        <button type="button" data-menu="reseller" onclick="bukaBagian('reseller', true)" class="nav-link">Reseller</button>
+        <button type="button" data-menu="blog" onclick="bukaBagian('blog', true)" class="nav-link">Blog</button>
+        <button type="button" data-menu="kontak" onclick="bukaBagian('kontak', true)" class="nav-link">Kontak</button>
         <a href="https://wa.me/6281261233730" target="_blank" rel="noopener"
            class="bg-black text-white px-4 py-2 rounded-full font-semibold hover:bg-gray-800 transition">
           Order
@@ -60,16 +60,16 @@
     </div>
 
     <!-- MOBILE / TABLET MENU -->
-    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 py-4 space-y-2.5 text-sm">
-      <a href="#beranda" onclick="tutupMenu()" class="block py-1.5 text-gray-700 hover:text-black">Beranda</a>
-      <a href="#katalog-section" onclick="tutupMenu()" class="block py-1.5 text-gray-700 hover:text-black">Katalog Undangan</a>
-      <a href="#paket" onclick="tutupMenu()" class="block py-1.5 text-gray-700 hover:text-black">Paket Harga</a>
-      <a href="#porto" onclick="tutupMenu()" class="block py-1.5 text-gray-700 hover:text-black">Portfolio</a>
-      <a href="#reseller" onclick="tutupMenu()" class="block py-1.5 text-gray-700 hover:text-black">Program Reseller</a>
-      <a href="#blog" onclick="tutupMenu()" class="block py-1.5 text-gray-700 hover:text-black">Artikel / Blog</a>
-      <a href="#tentang" onclick="tutupMenu()" class="block py-1.5 text-gray-700 hover:text-black">Tentang Kami</a>
-      <a href="#kontak" onclick="tutupMenu()" class="block py-1.5 text-gray-700 hover:text-black">Kontak</a>
-      <a href="#legal" onclick="tutupMenu()" class="block py-1.5 text-gray-700 hover:text-black">Kebijakan Privasi &amp; Disclaimer</a>
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 py-4 space-y-2 text-sm">
+      <button type="button" onclick="bukaBagian('beranda', true); tutupMenu();" class="block w-full text-left py-1.5 text-gray-700 hover:text-black">Beranda</button>
+      <button type="button" onclick="bukaBagian('katalog-section', true); tutupMenu();" class="block w-full text-left py-1.5 text-gray-700 hover:text-black">Tema / Katalog</button>
+      <button type="button" onclick="bukaBagian('paket', true); tutupMenu();" class="block w-full text-left py-1.5 text-gray-700 hover:text-black">Paket Harga</button>
+      <button type="button" onclick="bukaBagian('porto', true); tutupMenu();" class="block w-full text-left py-1.5 text-gray-700 hover:text-black">Portfolio</button>
+      <button type="button" onclick="bukaBagian('reseller', true); tutupMenu();" class="block w-full text-left py-1.5 text-gray-700 hover:text-black">Program Reseller</button>
+      <button type="button" onclick="bukaBagian('blog', true); tutupMenu();" class="block w-full text-left py-1.5 text-gray-700 hover:text-black">Artikel / Blog</button>
+      <button type="button" onclick="bukaBagian('tentang', true); tutupMenu();" class="block w-full text-left py-1.5 text-gray-700 hover:text-black">Tentang Kami</button>
+      <button type="button" onclick="bukaBagian('kontak', true); tutupMenu();" class="block w-full text-left py-1.5 text-gray-700 hover:text-black">Kontak</button>
+      <button type="button" onclick="bukaBagian('legal', true); tutupMenu();" class="block w-full text-left py-1.5 text-gray-700 hover:text-black">Kebijakan Privasi &amp; Disclaimer</button>
       <a href="https://wa.me/6281261233730" target="_blank" rel="noopener"
          class="block text-center bg-black text-white py-2.5 rounded-full font-semibold mt-2">
         Order via WhatsApp
@@ -77,240 +77,295 @@
     </div>
   </header>
 
-  <!-- 1. BERANDA -->
-  <section id="beranda" class="relative overflow-hidden pt-20">
-    <div class="absolute top-20 right-0 w-96 h-96 bg-amber-200/30 blur-3xl rounded-full pointer-events-none"></div>
+  <!-- BAGIAN AWAL YANG LANGSUNG TAMPIL: BERANDA + FITUR + TEMA -->
+  <div id="bagian-awal">
+    <!-- 1. BERANDA -->
+    <section id="beranda" class="relative overflow-hidden pt-20">
+      <div class="absolute top-20 right-0 w-96 h-96 bg-amber-200/30 blur-3xl rounded-full pointer-events-none"></div>
 
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-14 lg:py-24">
-      <div class="grid lg:grid-cols-2 gap-14 items-center">
-        <div data-aos="fade-right" class="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <span class="inline-flex items-center gap-2 bg-amber-100 text-amber-700 px-4 py-2 rounded-full text-sm font-semibold mb-5">
-            ✨ Vendor Undangan Website Digital Terpercaya
-          </span>
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-14 lg:py-24">
+        <div class="grid lg:grid-cols-2 gap-14 items-center">
+          <div data-aos="fade-right" class="flex flex-col items-center lg:items-start text-center lg:text-left">
+            <span class="inline-flex items-center gap-2 bg-amber-100 text-amber-700 px-4 py-2 rounded-full text-sm font-semibold mb-5">
+              ✨ Vendor Undangan Website Digital Terpercaya
+            </span>
 
-          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-gray-900">
-            Undangan Website Digital
-            <span class="block text-amber-600">Modern, Elegan &amp; Praktis</span>
-          </h1>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-gray-900">
+              Undangan Website Digital
+              <span class="block text-amber-600">Modern, Elegan &amp; Praktis</span>
+            </h1>
 
-          <p class="mt-6 text-lg text-gray-600 leading-relaxed max-w-xl">
-            Buat undangan website premium dengan ratusan tema eksklusif,
-            proses cepat ±1 jam, responsif di semua perangkat, dan siap
-            dibagikan ke seluruh tamu undangan.
-          </p>
+            <p class="mt-6 text-lg text-gray-600 leading-relaxed max-w-xl">
+              Buat undangan website premium dengan ratusan tema eksklusif,
+              proses cepat ±1 jam, responsif di semua perangkat, dan siap
+              dibagikan ke seluruh tamu undangan.
+            </p>
 
-          <div class="grid grid-cols-2 gap-4 mt-8 w-full max-w-md">
-            <div class="flex items-center justify-center lg:justify-start gap-3">
-              <i class="fas fa-check-circle text-green-500"></i>
-              <span>300+ Tema Premium</span>
+            <div class="grid grid-cols-2 gap-4 mt-8 w-full max-w-md">
+              <div class="flex items-center justify-center lg:justify-start gap-3">
+                <i class="fas fa-check-circle text-green-500"></i>
+                <span>300+ Tema Premium</span>
+              </div>
+              <div class="flex items-center justify-center lg:justify-start gap-3">
+                <i class="fas fa-bolt text-yellow-500"></i>
+                <span>Proses ±1 Jam</span>
+              </div>
+              <div class="flex items-center justify-center lg:justify-start gap-3">
+                <i class="fas fa-users text-blue-500"></i>
+                <span>Unlimited Tamu</span>
+              </div>
+              <div class="flex items-center justify-center lg:justify-start gap-3">
+                <i class="fas fa-mobile-alt text-pink-500"></i>
+                <span>Mobile Friendly</span>
+              </div>
             </div>
-            <div class="flex items-center justify-center lg:justify-start gap-3">
-              <i class="fas fa-bolt text-yellow-500"></i>
-              <span>Proses ±1 Jam</span>
-            </div>
-            <div class="flex items-center justify-center lg:justify-start gap-3">
-              <i class="fas fa-users text-blue-500"></i>
-              <span>Unlimited Tamu</span>
-            </div>
-            <div class="flex items-center justify-center lg:justify-start gap-3">
-              <i class="fas fa-mobile-alt text-pink-500"></i>
-              <span>Mobile Friendly</span>
+
+            <div class="flex flex-wrap justify-center lg:justify-start gap-4 mt-10">
+              <button type="button" onclick="bukaBagian('katalog-section', true)"
+                      class="px-7 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-white font-semibold shadow-lg hover:scale-105 transition">
+                Lihat Tema
+              </button>
+              <a href="https://wa.me/6281261233730" target="_blank" rel="noopener"
+                 class="px-7 py-4 rounded-xl border border-amber-400 text-amber-700 font-semibold hover:bg-amber-50 transition">
+                Konsultasi Gratis
+              </a>
             </div>
           </div>
 
-          <div class="flex flex-wrap justify-center lg:justify-start gap-4 mt-10">
-            <a href="#katalog-section"
-               class="px-7 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-white font-semibold shadow-lg hover:scale-105 transition">
-              Lihat Tema
-            </a>
-            <a href="https://wa.me/6281261233730" target="_blank" rel="noopener"
-               class="px-7 py-4 rounded-xl border border-amber-400 text-amber-700 font-semibold hover:bg-amber-50 transition">
-              Konsultasi Gratis
-            </a>
-          </div>
-        </div>
-
-        <div class="flex justify-center lg:justify-end" data-aos="fade-left">
-          <div class="relative">
-            <div class="hero-glow"></div>
-            <div class="hero-phone relative w-[290px] md:w-[340px] rounded-[45px] bg-black p-3 shadow-2xl animate-float">
-              <div class="absolute top-3 left-1/2 -translate-x-1/2 w-28 h-6 bg-black rounded-full z-20"></div>
-              <div class="overflow-hidden rounded-[35px] bg-black">
-                <video autoplay muted loop playsinline class="w-full h-full object-cover">
-                  <source src="assets/video/01.mp4" type="video/mp4">
-                </video>
+          <div class="flex justify-center lg:justify-end" data-aos="fade-left">
+            <div class="relative">
+              <div class="hero-glow"></div>
+              <div class="hero-phone relative w-[290px] md:w-[340px] rounded-[45px] bg-black p-3 shadow-2xl animate-float">
+                <div class="absolute top-3 left-1/2 -translate-x-1/2 w-28 h-6 bg-black rounded-full z-20"></div>
+                <div class="overflow-hidden rounded-[35px] bg-black">
+                  <video autoplay muted loop playsinline class="w-full h-full object-cover">
+                    <source src="assets/video/01.mp4" type="video/mp4">
+                  </video>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FITUR A-Z -->
-  <section class="pt-14 pb-10" data-aos="fade-up">
-    <div class="max-w-6xl mx-auto px-4">
-      <h2 class="text-3xl md:text-4xl font-semibold text-center mb-12 max-w-3xl mx-auto leading-snug">
-        <span class="text-gradient">MSA Invitation</span> menyediakan
-        berbagai fitur untuk mendukung acara Anda dari A-Z:
-      </h2>
-
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6">
-        <div class="p-5 rounded-2xl border bg-white/75 backdrop-blur hover:shadow-lg transition text-center">
-          <div class="w-12 h-12 mx-auto flex items-center justify-center bg-pink-100 text-pink-600 rounded-2xl mb-3 text-xl">
-            <i class="fas fa-envelope-open-text"></i>
-          </div>
-          <h3 class="text-sm md:text-lg font-semibold mb-2">Tema Elegan</h3>
-          <p class="text-xs md:text-sm text-gray-600">300+ tema modern &amp; premium.</p>
-        </div>
-
-        <div class="p-5 rounded-2xl border bg-white/75 backdrop-blur hover:shadow-lg transition text-center">
-          <div class="w-12 h-12 mx-auto flex items-center justify-center bg-blue-100 text-blue-600 rounded-2xl mb-3 text-xl">
-            <i class="fas fa-calendar-check"></i>
-          </div>
-          <h3 class="text-sm md:text-lg font-semibold mb-2">RSVP</h3>
-          <p class="text-xs md:text-sm text-gray-600">Pantau kehadiran tamu otomatis.</p>
-        </div>
-
-        <div class="p-5 rounded-2xl border bg-white/75 backdrop-blur hover:shadow-lg transition text-center">
-          <div class="w-12 h-12 mx-auto flex items-center justify-center bg-purple-100 text-purple-600 rounded-2xl mb-3 text-xl">
-            <i class="fas fa-image"></i>
-          </div>
-          <h3 class="text-sm md:text-lg font-semibold mb-2">Galeri</h3>
-          <p class="text-xs md:text-sm text-gray-600">Foto &amp; video prewedding.</p>
-        </div>
-
-        <div class="p-5 rounded-2xl border bg-white/75 backdrop-blur hover:shadow-lg transition text-center">
-          <div class="w-12 h-12 mx-auto flex items-center justify-center bg-green-100 text-green-600 rounded-2xl mb-3 text-xl">
-            <i class="fas fa-map-marker-alt"></i>
-          </div>
-          <h3 class="text-sm md:text-lg font-semibold mb-2">Maps</h3>
-          <p class="text-xs md:text-sm text-gray-600">Navigasi lokasi langsung.</p>
-        </div>
-
-        <div class="p-5 rounded-2xl border bg-white/75 backdrop-blur hover:shadow-lg transition text-center">
-          <div class="w-12 h-12 mx-auto flex items-center justify-center bg-yellow-100 text-yellow-600 rounded-2xl mb-3 text-xl">
-            <i class="fas fa-music"></i>
-          </div>
-          <h3 class="text-sm md:text-lg font-semibold mb-2">Musik</h3>
-          <p class="text-xs md:text-sm text-gray-600">Musik latar favorit.</p>
-        </div>
-
-        <div class="p-5 rounded-2xl border bg-white/75 backdrop-blur hover:shadow-lg transition text-center">
-          <div class="w-12 h-12 mx-auto flex items-center justify-center bg-indigo-100 text-indigo-600 rounded-2xl mb-3 text-xl">
-            <i class="fas fa-feather"></i>
-          </div>
-          <h3 class="text-sm md:text-lg font-semibold mb-2">Ucapan</h3>
-          <p class="text-xs md:text-sm text-gray-600">Kirim doa &amp; ucapan online.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. KATALOG UNDANGAN -->
-  <section id="katalog-section" class="pt-12 pb-10">
-    <div class="text-center py-8 px-4">
-      <h2 class="text-3xl md:text-4xl font-bold">Pilih Tema Undangan Kamu</h2>
-      <p class="text-gray-500 mt-2">Klik preview untuk lihat demo</p>
-    </div>
-
-    <div id="kategori" class="max-w-6xl mx-auto px-4 mb-8 flex gap-3 flex-wrap justify-center">
-      <button onclick="filterKategori('all')" data-kategori="all" class="btn-filter active">Semua</button>
-      <button onclick="filterKategori('tanpafoto')" data-kategori="tanpafoto" class="btn-filter">Tanpa Foto</button>
-      <button onclick="filterKategori('kartun')" data-kategori="kartun" class="btn-filter">Kartun</button>
-      <button onclick="filterKategori('wedding')" data-kategori="wedding" class="btn-filter">Wedding</button>
-      <button onclick="filterKategori('khitan')" data-kategori="khitan" class="btn-filter">Khitan</button>
-      <button onclick="filterKategori('aqiqah')" data-kategori="aqiqah" class="btn-filter">Aqiqah</button>
-      <button onclick="filterKategori('ulangtahun')" data-kategori="ulangtahun" class="btn-filter">Ulang Tahun</button>
-      <button onclick="filterKategori('party&dinner')" data-kategori="party&dinner" class="btn-filter">Party &amp; Dinner</button>
-    </div>
-
-    <div class="max-w-6xl mx-auto px-4 pb-10">
-      <div class="search-box mb-5">
-        <input type="text" id="search" placeholder="Cari tema, warna, adat...">
-      </div>
-      <div id="katalog"></div>
-    </div>
-  </section>
-
-  <!-- 3. PAKET HARGA -->
-  <section id="paket" data-aos="fade-up">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="text-center mb-16">
-        <span class="px-5 py-2 rounded-full bg-black text-white text-sm tracking-wider">PILIH PAKET TERBAIK</span>
-        <h2 class="text-4xl md:text-6xl font-extrabold mt-6 mb-5 leading-tight">
-          Paket Undangan Digital
-          <span class="block text-yellow-500">Elegant &amp; Modern</span>
+    <!-- FITUR A-Z -->
+    <section class="pt-14 pb-10" data-aos="fade-up">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-3xl md:text-4xl font-semibold text-center mb-12 max-w-3xl mx-auto leading-snug">
+          <span class="text-gradient">MSA Invitation</span> menyediakan
+          berbagai fitur untuk mendukung acara Anda dari A-Z:
         </h2>
-        <p class="max-w-2xl mx-auto text-gray-500 leading-relaxed text-lg">
-          Pilih paket sesuai kebutuhan acara kamu. Desain premium, fitur lengkap, dan proses pengerjaan cepat.
-        </p>
-      </div>
 
-      <div class="grid md:grid-cols-3 gap-8 items-stretch">
-        <!-- BASIC -->
-        <div class="paket-card white-card p-8 flex flex-col h-full text-center lg:text-left">
-          <div class="w-16 h-16 mx-auto lg:mx-0 rounded-2xl bg-yellow-100 flex items-center justify-center text-3xl mb-6">💎</div>
-          <span class="text-sm font-medium text-gray-500">Paket Hemat</span>
-          <h3 class="text-3xl font-bold mt-2">Basic</h3>
-          <div class="paket-price mt-5 mb-2"><small>Rp150.000</small><span>Rp55K</span></div>
-          <p class="text-sm text-gray-500 mb-6">Masa aktif 3 bulan</p>
-
-          <div class="border-t pt-5">
-            <h4 class="text-xs font-bold tracking-widest text-yellow-600 uppercase mb-4">Fitur Utama</h4>
-            <ul class="paket-list grid grid-cols-2 gap-x-4 gap-y-3 text-[14px] text-gray-700 text-left">
-              <li>✅ Unlimited Tamu</li>
-              <li>✅ RSVP &amp; Ucapan</li>
-              <li>✅ Musik Latar</li>
-              <li>✅ Amplop Digital</li>
-              <li>✅ Google Maps</li>
-              <li>✅ Tanpa Foto</li>
-            </ul>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6">
+          <div class="p-5 rounded-2xl border bg-white/75 backdrop-blur hover:shadow-lg transition text-center">
+            <div class="w-12 h-12 mx-auto flex items-center justify-center bg-pink-100 text-pink-600 rounded-2xl mb-3 text-xl">
+              <i class="fas fa-envelope-open-text"></i>
+            </div>
+            <h3 class="text-sm md:text-lg font-semibold mb-2">Tema Elegan</h3>
+            <p class="text-xs md:text-sm text-gray-600">300+ tema modern &amp; premium.</p>
           </div>
 
-          <div class="border-t mt-6 pt-5">
-            <h4 class="text-xs font-bold tracking-widest text-yellow-600 uppercase mb-4">Bonus</h4>
-            <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-left text-gray-700">
-              <li>🎁 Max. 5x Revisi</li>
-              <li>🎁 Konsultasi</li>
-              <li>🎁 Support WA</li>
-            </ul>
+          <div class="p-5 rounded-2xl border bg-white/75 backdrop-blur hover:shadow-lg transition text-center">
+            <div class="w-12 h-12 mx-auto flex items-center justify-center bg-blue-100 text-blue-600 rounded-2xl mb-3 text-xl">
+              <i class="fas fa-calendar-check"></i>
+            </div>
+            <h3 class="text-sm md:text-lg font-semibold mb-2">RSVP</h3>
+            <p class="text-xs md:text-sm text-gray-600">Pantau kehadiran tamu otomatis.</p>
           </div>
 
-          <div class="mt-auto pt-8">
-            <a href="https://wa.me/6281261233730?text=Saya+mau+paket+Basic" target="_blank" rel="noopener"
-               class="paket-btn block w-full text-center py-4 text-black bg-gradient-to-r from-yellow-400 to-yellow-300 shadow-lg">
-              Pilih Paket Basic
-            </a>
+          <div class="p-5 rounded-2xl border bg-white/75 backdrop-blur hover:shadow-lg transition text-center">
+            <div class="w-12 h-12 mx-auto flex items-center justify-center bg-purple-100 text-purple-600 rounded-2xl mb-3 text-xl">
+              <i class="fas fa-image"></i>
+            </div>
+            <h3 class="text-sm md:text-lg font-semibold mb-2">Galeri</h3>
+            <p class="text-xs md:text-sm text-gray-600">Foto &amp; video prewedding.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl border bg-white/75 backdrop-blur hover:shadow-lg transition text-center">
+            <div class="w-12 h-12 mx-auto flex items-center justify-center bg-green-100 text-green-600 rounded-2xl mb-3 text-xl">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <h3 class="text-sm md:text-lg font-semibold mb-2">Maps</h3>
+            <p class="text-xs md:text-sm text-gray-600">Navigasi lokasi langsung.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl border bg-white/75 backdrop-blur hover:shadow-lg transition text-center">
+            <div class="w-12 h-12 mx-auto flex items-center justify-center bg-yellow-100 text-yellow-600 rounded-2xl mb-3 text-xl">
+              <i class="fas fa-music"></i>
+            </div>
+            <h3 class="text-sm md:text-lg font-semibold mb-2">Musik</h3>
+            <p class="text-xs md:text-sm text-gray-600">Musik latar favorit.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl border bg-white/75 backdrop-blur hover:shadow-lg transition text-center">
+            <div class="w-12 h-12 mx-auto flex items-center justify-center bg-indigo-100 text-indigo-600 rounded-2xl mb-3 text-xl">
+              <i class="fas fa-feather"></i>
+            </div>
+            <h3 class="text-sm md:text-lg font-semibold mb-2">Ucapan</h3>
+            <p class="text-xs md:text-sm text-gray-600">Kirim doa &amp; ucapan online.</p>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- PREMIUM -->
-        <div class="paket-card active text-white p-8 flex flex-col h-full text-center lg:text-left">
-          <div class="best-badge">🔥 PALING LARIS</div>
-          <div class="relative z-10 flex flex-col h-full">
-            <div class="w-20 h-20 mx-auto lg:mx-0 rounded-3xl bg-gradient-to-br from-yellow-400 to-yellow-300 text-black flex items-center justify-center text-5xl shadow-lg mb-6">🔥</div>
-            <span class="text-sm uppercase tracking-widest text-yellow-300 font-semibold">Paket Terfavorit</span>
-            <h3 class="text-4xl font-extrabold mt-2">Premium</h3>
-            <div class="paket-price mt-6 mb-2"><small>Rp180.000</small><span>Rp80K</span></div>
-            <p class="text-sm text-gray-300 mb-6">Masa aktif 6 bulan</p>
+    <!-- 2. TEMA / KATALOG UNDANGAN -->
+    <section id="katalog-section" class="pt-12 pb-14">
+      <div class="text-center py-8 px-4">
+        <h2 class="text-3xl md:text-4xl font-bold">Pilih Tema Undangan Kamu</h2>
+        <p class="text-gray-500 mt-2">Klik preview untuk lihat demo</p>
+      </div>
 
-            <div class="border-t border-yellow-400/20 pt-5">
-              <h4 class="text-xs font-bold tracking-[3px] text-yellow-300 uppercase mb-4">Fitur Premium</h4>
-              <ul class="paket-list grid grid-cols-2 gap-x-4 gap-y-3 text-[14px] text-white text-left">
+      <div id="kategori" class="max-w-6xl mx-auto px-4 mb-8 flex gap-3 flex-wrap justify-center">
+        <button onclick="filterKategori('all')" data-kategori="all" class="btn-filter active">Semua</button>
+        <button onclick="filterKategori('tanpafoto')" data-kategori="tanpafoto" class="btn-filter">Tanpa Foto</button>
+        <button onclick="filterKategori('kartun')" data-kategori="kartun" class="btn-filter">Kartun</button>
+        <button onclick="filterKategori('wedding')" data-kategori="wedding" class="btn-filter">Wedding</button>
+        <button onclick="filterKategori('khitan')" data-kategori="khitan" class="btn-filter">Khitan</button>
+        <button onclick="filterKategori('aqiqah')" data-kategori="aqiqah" class="btn-filter">Aqiqah</button>
+        <button onclick="filterKategori('ulangtahun')" data-kategori="ulangtahun" class="btn-filter">Ulang Tahun</button>
+        <button onclick="filterKategori('party&dinner')" data-kategori="party&dinner" class="btn-filter">Party &amp; Dinner</button>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 pb-6">
+        <div class="search-box mb-5">
+          <input type="text" id="search" placeholder="Cari tema, warna, adat...">
+        </div>
+        <div id="katalog"></div>
+      </div>
+
+      <!-- PINTASAN MENU LAIN -->
+      <div class="max-w-6xl mx-auto px-4 pt-6 flex flex-wrap justify-center gap-2.5 text-xs md:text-sm">
+        <button type="button" onclick="bukaBagian('paket', true)" class="px-4 py-2 rounded-full bg-white/85 border border-amber-200 text-gray-800 font-semibold hover:bg-amber-100">Lihat Paket Harga</button>
+        <button type="button" onclick="bukaBagian('porto', true)" class="px-4 py-2 rounded-full bg-white/85 border border-amber-200 text-gray-800 font-semibold hover:bg-amber-100">Lihat Portfolio</button>
+        <button type="button" onclick="bukaBagian('reseller', true)" class="px-4 py-2 rounded-full bg-white/85 border border-amber-200 text-gray-800 font-semibold hover:bg-amber-100">Program Reseller</button>
+        <button type="button" onclick="tampilkanSemuaBagian()" class="px-4 py-2 rounded-full bg-gray-900 text-white font-semibold hover:bg-gray-800">Tampilkan Semua Bagian</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- BAGIAN TERSEMBUNYI DI AWAL (MUNCUL SAAT MENU DIKLIK) -->
+  <div id="bagian-lanjutan" class="hidden">
+    <!-- 3. PAKET HARGA -->
+    <section id="paket" data-aos="fade-up">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-16">
+          <span class="px-5 py-2 rounded-full bg-black text-white text-sm tracking-wider">PILIH PAKET TERBAIK</span>
+          <h2 class="text-4xl md:text-6xl font-extrabold mt-6 mb-5 leading-tight">
+            Paket Undangan Digital
+            <span class="block text-yellow-500">Elegant &amp; Modern</span>
+          </h2>
+          <p class="max-w-2xl mx-auto text-gray-500 leading-relaxed text-lg">
+            Pilih paket sesuai kebutuhan acara kamu. Desain premium, fitur lengkap, dan proses pengerjaan cepat.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 items-stretch">
+          <!-- BASIC -->
+          <div class="paket-card white-card p-8 flex flex-col h-full text-center lg:text-left">
+            <div class="w-16 h-16 mx-auto lg:mx-0 rounded-2xl bg-yellow-100 flex items-center justify-center text-3xl mb-6">💎</div>
+            <span class="text-sm font-medium text-gray-500">Paket Hemat</span>
+            <h3 class="text-3xl font-bold mt-2">Basic</h3>
+            <div class="paket-price mt-5 mb-2"><small>Rp150.000</small><span>Rp55K</span></div>
+            <p class="text-sm text-gray-500 mb-6">Masa aktif 3 bulan</p>
+
+            <div class="border-t pt-5">
+              <h4 class="text-xs font-bold tracking-widest text-yellow-600 uppercase mb-4">Fitur Utama</h4>
+              <ul class="paket-list grid grid-cols-2 gap-x-4 gap-y-3 text-[14px] text-gray-700 text-left">
+                <li>✅ Unlimited Tamu</li>
+                <li>✅ RSVP &amp; Ucapan</li>
+                <li>✅ Musik Latar</li>
+                <li>✅ Amplop Digital</li>
+                <li>✅ Google Maps</li>
+                <li>✅ Tanpa Foto</li>
+              </ul>
+            </div>
+
+            <div class="border-t mt-6 pt-5">
+              <h4 class="text-xs font-bold tracking-widest text-yellow-600 uppercase mb-4">Bonus</h4>
+              <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-left text-gray-700">
+                <li>🎁 Max. 5x Revisi</li>
+                <li>🎁 Konsultasi</li>
+                <li>🎁 Support WA</li>
+              </ul>
+            </div>
+
+            <div class="mt-auto pt-8">
+              <a href="https://wa.me/6281261233730?text=Saya+mau+paket+Basic" target="_blank" rel="noopener"
+                 class="paket-btn block w-full text-center py-4 text-black bg-gradient-to-r from-yellow-400 to-yellow-300 shadow-lg">
+                Pilih Paket Basic
+              </a>
+            </div>
+          </div>
+
+          <!-- PREMIUM -->
+          <div class="paket-card active text-white p-8 flex flex-col h-full text-center lg:text-left">
+            <div class="best-badge">🔥 PALING LARIS</div>
+            <div class="relative z-10 flex flex-col h-full">
+              <div class="w-20 h-20 mx-auto lg:mx-0 rounded-3xl bg-gradient-to-br from-yellow-400 to-yellow-300 text-black flex items-center justify-center text-5xl shadow-lg mb-6">🔥</div>
+              <span class="text-sm uppercase tracking-widest text-yellow-300 font-semibold">Paket Terfavorit</span>
+              <h3 class="text-4xl font-extrabold mt-2">Premium</h3>
+              <div class="paket-price mt-6 mb-2"><small>Rp180.000</small><span>Rp80K</span></div>
+              <p class="text-sm text-gray-300 mb-6">Masa aktif 6 bulan</p>
+
+              <div class="border-t border-yellow-400/20 pt-5">
+                <h4 class="text-xs font-bold tracking-[3px] text-yellow-300 uppercase mb-4">Fitur Premium</h4>
+                <ul class="paket-list grid grid-cols-2 gap-x-4 gap-y-3 text-[14px] text-white text-left">
+                  <li>✅ Unlimited Tamu</li>
+                  <li>✅ RSVP &amp; Ucapan</li>
+                  <li>✅ Musik Latar</li>
+                  <li>✅ Amplop Digital</li>
+                  <li>✅ Google Maps</li>
+                  <li>✅ Galeri Foto</li>
+                </ul>
+              </div>
+
+              <div class="border-t border-yellow-400/20 mt-6 pt-5">
+                <h4 class="text-xs font-bold tracking-[3px] text-yellow-300 uppercase mb-4">Bonus</h4>
+                <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-left text-gray-200">
+                  <li>🎁 Max. 10x Revisi</li>
+                  <li>🎁 Prioritas</li>
+                  <li>🎁 Konsultasi</li>
+                  <li>🎁 Support Prioritas</li>
+                </ul>
+              </div>
+
+              <div class="mt-auto pt-8">
+                <a href="https://wa.me/6281261233730?text=Saya+mau+paket+Premium" target="_blank" rel="noopener"
+                   class="paket-btn active-btn block w-full text-center py-4 shadow-xl">
+                  🚀 Ambil Paket Premium
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRIORITAS -->
+          <div class="paket-card white-card p-8 flex flex-col h-full text-center lg:text-left">
+            <div class="w-16 h-16 mx-auto lg:mx-0 rounded-2xl bg-gradient-to-br from-yellow-400 to-yellow-200 flex items-center justify-center text-3xl shadow-md mb-6">⭐</div>
+            <span class="text-sm uppercase tracking-widest text-gray-500 font-semibold">Paket Terlengkap</span>
+            <h3 class="text-3xl font-extrabold mt-2">Prioritas</h3>
+            <div class="paket-price mt-5 mb-2"><small>Rp250.000</small><span>Rp120K</span></div>
+            <p class="text-sm text-gray-500 mb-6">Masa aktif 12 bulan</p>
+
+            <div class="border-t pt-5">
+              <h4 class="text-xs font-bold tracking-[3px] uppercase text-yellow-600 mb-4">Fitur Lengkap</h4>
+              <ul class="paket-list grid grid-cols-2 gap-x-4 gap-y-3 text-[14px] text-gray-700 text-left">
                 <li>✅ Unlimited Tamu</li>
                 <li>✅ RSVP &amp; Ucapan</li>
                 <li>✅ Musik Latar</li>
                 <li>✅ Amplop Digital</li>
                 <li>✅ Google Maps</li>
                 <li>✅ Galeri Foto</li>
+                <li>✅ Love Story</li>
+                <li>✅ Turut Mengundang</li>
+                <li>✅ Video Prewedding</li>
               </ul>
             </div>
 
-            <div class="border-t border-yellow-400/20 mt-6 pt-5">
-              <h4 class="text-xs font-bold tracking-[3px] text-yellow-300 uppercase mb-4">Bonus</h4>
-              <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-left text-gray-200">
-                <li>🎁 Max. 10x Revisi</li>
+            <div class="border-t mt-6 pt-5">
+              <h4 class="text-xs font-bold tracking-[3px] uppercase text-yellow-600 mb-4">Bonus Eksklusif</h4>
+              <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-left text-gray-700">
+                <li>🎁 Bebas Revisi</li>
                 <li>🎁 Prioritas</li>
                 <li>🎁 Konsultasi</li>
                 <li>🎁 Support Prioritas</li>
@@ -318,326 +373,285 @@
             </div>
 
             <div class="mt-auto pt-8">
-              <a href="https://wa.me/6281261233730?text=Saya+mau+paket+Premium" target="_blank" rel="noopener"
-                 class="paket-btn active-btn block w-full text-center py-4 shadow-xl">
-                🚀 Ambil Paket Premium
+              <a href="https://wa.me/6281261233730?text=Saya+mau+paket+Prioritas" target="_blank" rel="noopener"
+                 class="paket-btn block w-full text-center py-4 text-black bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-400 shadow-lg">
+                💎 Pilih Paket Prioritas
               </a>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- PRIORITAS -->
-        <div class="paket-card white-card p-8 flex flex-col h-full text-center lg:text-left">
-          <div class="w-16 h-16 mx-auto lg:mx-0 rounded-2xl bg-gradient-to-br from-yellow-400 to-yellow-200 flex items-center justify-center text-3xl shadow-md mb-6">⭐</div>
-          <span class="text-sm uppercase tracking-widest text-gray-500 font-semibold">Paket Terlengkap</span>
-          <h3 class="text-3xl font-extrabold mt-2">Prioritas</h3>
-          <div class="paket-price mt-5 mb-2"><small>Rp250.000</small><span>Rp130K</span></div>
-          <p class="text-sm text-gray-500 mb-6">Masa aktif 12 bulan</p>
+    <!-- TESTIMONI -->
+    <section id="testimoni" class="py-20 bg-gradient-to-b from-white to-gray-50" data-aos="fade-up">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-14">
+          <span class="inline-block px-4 py-2 rounded-full bg-black text-white text-sm font-medium">Testimoni Customer</span>
+          <h2 class="text-4xl md:text-5xl font-bold mt-6 mb-4">Apa Kata Mereka?</h2>
+          <p class="text-gray-500 max-w-2xl mx-auto">Kepuasan customer adalah prioritas utama kami ✨</p>
+        </div>
 
-          <div class="border-t pt-5">
-            <h4 class="text-xs font-bold tracking-[3px] uppercase text-yellow-600 mb-4">Fitur Lengkap</h4>
-            <ul class="paket-list grid grid-cols-2 gap-x-4 gap-y-3 text-[14px] text-gray-700 text-left">
-              <li>✅ Unlimited Tamu</li>
-              <li>✅ RSVP &amp; Ucapan</li>
-              <li>✅ Musik Latar</li>
-              <li>✅ Amplop Digital</li>
-              <li>✅ Google Maps</li>
-              <li>✅ Galeri Foto</li>
-              <li>✅ Love Story</li>
-              <li>✅ Turut Mengundang</li>
-              <li>✅ Video Prewedding</li>
-            </ul>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-3xl p-8 shadow-lg border border-gray-100 hover:-translate-y-2 hover:shadow-xl transition">
+            <div class="text-yellow-400 text-xl mb-4">★★★★★</div>
+            <p class="text-gray-600 leading-relaxed mb-6">“Pelayanannya cepat banget, desain undangannya juga elegan dan premium. Recommended!”</p>
+            <h3 class="font-semibold">Siti &amp; Rizky</h3>
+            <p class="text-sm text-gray-400">Wedding Invitation</p>
           </div>
 
-          <div class="border-t mt-6 pt-5">
-            <h4 class="text-xs font-bold tracking-[3px] uppercase text-yellow-600 mb-4">Bonus Eksklusif</h4>
-            <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-left text-gray-700">
-              <li>🎁 Bebas Revisi</li>
-              <li>🎁 Prioritas</li>
-              <li>🎁 Konsultasi</li>
-              <li>🎁 Support Prioritas</li>
-            </ul>
+          <div class="bg-white rounded-3xl p-8 shadow-lg border border-gray-100 hover:-translate-y-2 hover:shadow-xl transition">
+            <div class="text-yellow-400 text-xl mb-4">★★★★★</div>
+            <p class="text-gray-600 leading-relaxed mb-6">“Banyak pilihan tema dan admin sangat ramah membantu revisi. Hasilnya melebihi ekspektasi.”</p>
+            <h3 class="font-semibold">Nabila Family</h3>
+            <p class="text-sm text-gray-400">Aqiqah Invitation</p>
           </div>
 
-          <div class="mt-auto pt-8">
-            <a href="https://wa.me/6281261233730?text=Saya+mau+paket+Prioritas" target="_blank" rel="noopener"
-               class="paket-btn block w-full text-center py-4 text-black bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-400 shadow-lg">
-              💎 Pilih Paket Prioritas
+          <div class="bg-white rounded-3xl p-8 shadow-lg border border-gray-100 hover:-translate-y-2 hover:shadow-xl transition">
+            <div class="text-yellow-400 text-xl mb-4">★★★★★</div>
+            <p class="text-gray-600 leading-relaxed mb-6">“Tampilannya modern, mobile friendly, dan proses pengerjaannya sangat cepat.”</p>
+            <h3 class="font-semibold">Andi Pratama</h3>
+            <p class="text-sm text-gray-400">Khitan Invitation</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PORTOFOLIO -->
+    <section id="porto" class="max-w-6xl mx-auto px-4 py-16" data-aos="fade-up">
+      <h2 class="text-2xl font-bold text-center mb-10">Portfolio Kami</h2>
+      <p class="text-center max-w-2xl mx-auto opacity-80">Hasil Undangan Digital Yang Kami Buat Dengan Sepenuh Hati</p>
+
+      <div class="flex flex-col items-center mt-5 mb-10">
+        <div class="inline-flex items-center gap-2 bg-white/80 border border-amber-200 text-amber-700 px-5 py-2 rounded-full shadow-sm hover:shadow-md transition">
+          <i class="fas fa-mouse-pointer"></i>
+          <span class="text-sm font-medium">Klik foto di bawah untuk melihat Preview Undangan</span>
+        </div>
+        <i class="fas fa-angles-down text-amber-500 text-xl mt-3 animate-bounce"></i>
+      </div>
+
+      <div id="portoList"></div>
+
+      <div class="flex justify-center items-center gap-3 mt-8">
+        <button id="prevPorto" type="button" class="px-4 py-2 rounded-full border hover:bg-gray-100 transition">← Prev</button>
+        <span id="pageInfo" class="text-sm font-medium"></span>
+        <button id="nextPorto" type="button" class="px-4 py-2 rounded-full border hover:bg-gray-100 transition">Next →</button>
+      </div>
+    </section>
+
+    <!-- 5. PROGRAM RESELLER -->
+    <section id="reseller" class="py-20 px-4 bg-[#FFF3DF]/80 border-y border-amber-100" data-aos="fade-up">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="order-1">
+            <img src="assets/reseller.png" alt="Gabung Menjadi Reseller Undangan Website"
+                 class="w-full max-w-md mx-auto rounded-3xl shadow-2xl hover:scale-105 transition duration-500">
+          </div>
+
+          <div class="order-2 text-center lg:text-left">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-semibold mb-4">
+              Program Reseller
+            </span>
+
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">
+              Bangun Bisnis Undangan Website
+            </h2>
+
+            <p class="text-gray-600 leading-relaxed mb-6">
+              Mulai bisnis <strong>Undangan Website Digital</strong> dengan brand Anda sendiri tanpa perlu bisa coding atau desain. Kami yang mengerjakan, Anda cukup fokus memasarkan dan mendapatkan keuntungan.
+            </p>
+
+            <ul class="space-y-3 text-sm md:text-base text-gray-700 mb-8 inline-block text-left">
+              <li class="flex items-center gap-2.5">
+                <span class="text-emerald-600 font-bold">✓</span>
+                <span>Profit menarik setiap order</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="text-emerald-600 font-bold">✓</span>
+                <span>150+ tema premium siap jual</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="text-emerald-600 font-bold">✓</span>
+                <span>Pengerjaan cepat &amp; support penuh</span>
+              </li>
+            </ul>
+
+            <div class="mt-2">
+              <a href="https://wa.me/6281261233730?text=Halo+Admin,+saya+mau+gabung+Program+Reseller+Undangan+Website"
+                 target="_blank" rel="noopener"
+                 class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg transition hover:scale-105">
+                <span>💚 Gabung Reseller</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOPEE -->
+    <section id="shopee" class="py-20" data-aos="fade-up">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="order-1">
+            <img src="assets/MSA.COM.png" alt="MSA Invitation Shopee"
+                 class="w-full max-w-md mx-auto drop-shadow-2xl hover:scale-105 transition duration-500">
+          </div>
+          <div class="order-2">
+            <span class="inline-block px-4 py-2 rounded-full bg-orange-100 text-orange-600 text-sm font-semibold mb-4">Official Shopee Store</span>
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">Belanja Lebih Aman di Shopee</h2>
+            <p class="text-gray-600 leading-8 mb-6">
+              Kini Anda juga bisa melakukan pemesanan melalui <b>Shopee Official Store</b>.
+              Nikmati proses belanja yang lebih praktis, aman, serta dapat melihat rating dan ulasan pelanggan sebelum melakukan pembelian.
+            </p>
+            <div class="space-y-3 mb-8">
+              <div class="flex items-center gap-3"><span class="text-orange-500 text-xl">✓</span><span class="text-gray-700">Banyak ulasan pelanggan</span></div>
+              <div class="flex items-center gap-3"><span class="text-orange-500 text-xl">✓</span><span class="text-gray-700">Pembayaran lebih aman</span></div>
+              <div class="flex items-center gap-3"><span class="text-orange-500 text-xl">✓</span><span class="text-gray-700">Proses cepat &amp; terpercaya</span></div>
+            </div>
+            <a href="https://shopee.co.id/product/99830023/15789569960/" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-3 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 rounded-xl shadow-lg transition hover:scale-105">
+              🛒 Kunjungi Toko Shopee
             </a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- TESTIMONI -->
-  <section class="py-20 bg-gradient-to-b from-white to-gray-50" data-aos="fade-up">
-    <div class="max-w-6xl mx-auto px-4">
-      <div class="text-center mb-14">
-        <span class="inline-block px-4 py-2 rounded-full bg-black text-white text-sm font-medium">Testimoni Customer</span>
-        <h2 class="text-4xl md:text-5xl font-bold mt-6 mb-4">Apa Kata Mereka?</h2>
-        <p class="text-gray-500 max-w-2xl mx-auto">Kepuasan customer adalah prioritas utama kami ✨</p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="bg-white rounded-3xl p-8 shadow-lg border border-gray-100 hover:-translate-y-2 hover:shadow-xl transition">
-          <div class="text-yellow-400 text-xl mb-4">★★★★★</div>
-          <p class="text-gray-600 leading-relaxed mb-6">“Pelayanannya cepat banget, desain undangannya juga elegan dan premium. Recommended!”</p>
-          <h3 class="font-semibold">Siti &amp; Rizky</h3>
-          <p class="text-sm text-gray-400">Wedding Invitation</p>
-        </div>
-
-        <div class="bg-white rounded-3xl p-8 shadow-lg border border-gray-100 hover:-translate-y-2 hover:shadow-xl transition">
-          <div class="text-yellow-400 text-xl mb-4">★★★★★</div>
-          <p class="text-gray-600 leading-relaxed mb-6">“Banyak pilihan tema dan admin sangat ramah membantu revisi. Hasilnya melebihi ekspektasi.”</p>
-          <h3 class="font-semibold">Nabila Family</h3>
-          <p class="text-sm text-gray-400">Aqiqah Invitation</p>
-        </div>
-
-        <div class="bg-white rounded-3xl p-8 shadow-lg border border-gray-100 hover:-translate-y-2 hover:shadow-xl transition">
-          <div class="text-yellow-400 text-xl mb-4">★★★★★</div>
-          <p class="text-gray-600 leading-relaxed mb-6">“Tampilannya modern, mobile friendly, dan proses pengerjaannya sangat cepat.”</p>
-          <h3 class="font-semibold">Andi Pratama</h3>
-          <p class="text-sm text-gray-400">Khitan Invitation</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. PORTOFOLIO -->
-  <section id="porto" class="max-w-6xl mx-auto px-4 py-16" data-aos="fade-up">
-    <h2 class="text-2xl font-bold text-center mb-10">Portfolio Kami</h2>
-    <p class="text-center max-w-2xl mx-auto opacity-80">Hasil Undangan Digital Yang Kami Buat Dengan Sepenuh Hati</p>
-
-    <div class="flex flex-col items-center mt-5 mb-10">
-      <div class="inline-flex items-center gap-2 bg-white/80 border border-amber-200 text-amber-700 px-5 py-2 rounded-full shadow-sm hover:shadow-md transition">
-        <i class="fas fa-mouse-pointer"></i>
-        <span class="text-sm font-medium">Klik foto di bawah untuk melihat Preview Undangan</span>
-      </div>
-      <i class="fas fa-angles-down text-amber-500 text-xl mt-3 animate-bounce"></i>
-    </div>
-
-    <div id="portoList"></div>
-
-    <div class="flex justify-center items-center gap-3 mt-8">
-      <button id="prevPorto" type="button" class="px-4 py-2 rounded-full border hover:bg-gray-100 transition">← Prev</button>
-      <span id="pageInfo" class="text-sm font-medium"></span>
-      <button id="nextPorto" type="button" class="px-4 py-2 rounded-full border hover:bg-gray-100 transition">Next →</button>
-    </div>
-  </section>
-
-  <!-- 5. PROGRAM RESELLER (DIKEMBALIKAN) -->
-  <section id="reseller" class="py-20 px-4 bg-[#FFF3DF]/80 border-y border-amber-100" data-aos="fade-up">
-    <div class="max-w-6xl mx-auto">
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
-        <div class="order-1">
-          <img src="assets/Open Reseler.png" alt="Gabung Menjadi Reseller Undangan Website"
-               class="w-full max-w-md mx-auto rounded-3xl shadow-2xl hover:scale-105 transition duration-500">
-        </div>
-
-        <div class="order-2 text-center lg:text-left">
-          <span class="inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-semibold mb-4">
-            Program Reseller
-          </span>
-
-          <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">
-            Bangun Bisnis Undangan Website
-          </h2>
-
-          <p class="text-gray-600 leading-relaxed mb-6">
-            Mulai bisnis <strong>Undangan Website Digital</strong> dengan brand Anda sendiri tanpa perlu bisa coding atau desain. Kami yang mengerjakan, Anda cukup fokus memasarkan dan mendapatkan keuntungan.
-          </p>
-
-          <ul class="space-y-3 text-sm md:text-base text-gray-700 mb-8 inline-block text-left">
-            <li class="flex items-center gap-2.5">
-              <span class="text-emerald-600 font-bold">✓</span>
-              <span>Profit menarik setiap order</span>
-            </li>
-            <li class="flex items-center gap-2.5">
-              <span class="text-emerald-600 font-bold">✓</span>
-              <span>150+ tema premium siap jual</span>
-            </li>
-            <li class="flex items-center gap-2.5">
-              <span class="text-emerald-600 font-bold">✓</span>
-              <span>Pengerjaan cepat &amp; support penuh</span>
-            </li>
-          </ul>
-
-          <div class="mt-2">
-            <a href="https://wa.me/6281261233730?text=Halo+Admin,+saya+mau+gabung+Program+Reseller+Undangan+Website"
-               target="_blank" rel="noopener"
-               class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg transition hover:scale-105">
-              <span>💚 Gabung Reseller</span>
+    <!-- AGEN PULSA & PPOB -->
+    <section id="pulsa" class="py-20 bg-white" data-aos="fade-up">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+          <div class="order-1">
+            <img src="assets/Open Reseller.png" alt="CPS Reload" class="w-full max-w-md mx-auto rounded-3xl shadow-2xl">
+          </div>
+          <div class="order-2">
+            <span class="inline-block px-4 py-2 rounded-full bg-blue-100 text-blue-700 text-sm font-semibold mb-4">Produk Tambahan</span>
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">Jadi Agen Pulsa &amp; PPOB</h2>
+            <p class="text-gray-600 leading-8 mb-6">
+              Tambah penghasilan dengan menjadi <strong>Agen CPS Reload</strong>.
+              Nikmati layanan Pulsa, Paket Data, Token PLN, Top Up E-Wallet,
+              Voucher Game, hingga pembayaran tagihan dalam satu aplikasi.
+            </p>
+            <div class="grid grid-cols-2 gap-3 mb-8 text-sm text-gray-700">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-600"></i><span>Pulsa &amp; Paket Data</span></div>
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-600"></i><span>Token PLN &amp; PPOB</span></div>
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-600"></i><span>Top Up E-Wallet</span></div>
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-600"></i><span>Voucher Game</span></div>
+            </div>
+            <a href="https://wa.me/6281261233730?text=Halo+saya+mau+info+Agen+Pulsa+%26+PPOB" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg transition">
+              Daftar Agen Sekarang
             </a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SHOPEE -->
-  <section class="py-20" data-aos="fade-up">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
-        <div class="order-1">
-          <img src="assets/MSA.COM.png" alt="MSA Invitation Shopee"
-               class="w-full max-w-md mx-auto drop-shadow-2xl hover:scale-105 transition duration-500">
+    <!-- 6. ARTIKEL / BLOG -->
+    <section id="blog" class="py-20 px-4" data-aos="fade-up">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-3">Artikel &amp; Panduan</span>
+          <h2 class="text-3xl md:text-5xl font-bold text-gray-900">Tips &amp; Informasi Acara</h2>
+          <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Panduan praktis memilih tema, menyiapkan data, dan membagikan undangan digital.</p>
         </div>
-        <div class="order-2">
-          <span class="inline-block px-4 py-2 rounded-full bg-orange-100 text-orange-600 text-sm font-semibold mb-4">Official Shopee Store</span>
-          <h2 class="text-4xl font-bold text-gray-800 mb-4">Belanja Lebih Aman di Shopee</h2>
-          <p class="text-gray-600 leading-8 mb-6">
-            Kini Anda juga bisa melakukan pemesanan melalui <b>Shopee Official Store</b>.
-            Nikmati proses belanja yang lebih praktis, aman, serta dapat melihat rating dan ulasan pelanggan sebelum melakukan pembelian.
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="info-panel p-6">
+            <span class="text-xs font-semibold text-amber-700">TIPS DESAIN</span>
+            <h3 class="text-xl font-bold mt-2 mb-3">Memilih Tema Sesuai Konsep Acara</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Sesuaikan nuansa warna, adat, atau gaya minimalis dengan konsep acara agar undangan terlihat harmonis dan mudah dibaca di ponsel.
+            </p>
+          </article>
+
+          <article class="info-panel p-6">
+            <span class="text-xs font-semibold text-amber-700">PERSIAPAN DATA</span>
+            <h3 class="text-xl font-bold mt-2 mb-3">Checklist Sebelum Order Undangan</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Siapkan nama mempelai/keluarga, jadwal acara, titik Google Maps, musik latar, serta foto/video agar proses pengerjaan berjalan cepat.
+            </p>
+          </article>
+
+          <article class="info-panel p-6">
+            <span class="text-xs font-semibold text-amber-700">ETIKA MENGUNDANG</span>
+            <h3 class="text-xl font-bold mt-2 mb-3">Cara Sopan Kirim Undangan Digital</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Gunakan sapaan hangat dan cantumkan nama tamu pada tautan undangan agar setiap tamu merasa dihargai saat menerima undangan.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TENTANG KAMI & 8. KONTAK -->
+    <section id="tentang" class="py-16 px-4 bg-white/75" data-aos="fade-up">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8">
+        <div class="info-panel p-8">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-3">Tentang Kami</span>
+          <h2 class="text-3xl font-bold text-gray-900 mb-4">MSA Invitation</h2>
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">
+            MSA Invitation hadir untuk membantu calon pengantin, keluarga, dan penyelenggara acara menghadirkan undangan website digital yang rapi, cepat diakses, dan mudah dibagikan.
           </p>
-          <div class="space-y-3 mb-8">
-            <div class="flex items-center gap-3"><span class="text-orange-500 text-xl">✓</span><span class="text-gray-700">Banyak ulasan pelanggan</span></div>
-            <div class="flex items-center gap-3"><span class="text-orange-500 text-xl">✓</span><span class="text-gray-700">Pembayaran lebih aman</span></div>
-            <div class="flex items-center gap-3"><span class="text-orange-500 text-xl">✓</span><span class="text-gray-700">Proses cepat &amp; terpercaya</span></div>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Dengan dukungan berbagai pilihan tema dan fitur seperti RSVP, ucapan, galeri, serta Google Maps, kami mendampingi proses pemesanan hingga siap dibagikan.
+          </p>
+        </div>
+
+        <div id="kontak" class="info-panel p-8">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-3">Kontak</span>
+          <h2 class="text-3xl font-bold text-gray-900 mb-4">Hubungi Tim Kami</h2>
+          <p class="text-sm text-gray-600 leading-relaxed mb-5">
+            Ada pertanyaan seputar paket harga, ketersediaan tema, program reseller, atau revisi? Hubungi kami melalui kanal resmi:
+          </p>
+          <div class="space-y-2.5 text-sm text-gray-700 mb-6">
+            <div><i class="fab fa-whatsapp text-green-600 mr-2"></i> WhatsApp: <strong>+62 812-6123-3730</strong></div>
+            <div><i class="fas fa-clock text-amber-600 mr-2"></i> Jam Layanan: Setiap hari, 08.00 – 22.00 WIB</div>
           </div>
-          <a href="https://shopee.co.id/product/99830023/15789569960/" target="_blank" rel="noopener"
-             class="inline-flex items-center gap-3 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 rounded-xl shadow-lg transition hover:scale-105">
-            🛒 Kunjungi Toko Shopee
+          <a href="https://wa.me/6281261233730" target="_blank" rel="noopener"
+             class="inline-block px-6 py-3 rounded-xl bg-black text-white text-sm font-semibold hover:bg-gray-800">
+            Chat WhatsApp Sekarang
           </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- AGEN PULSA & PPOB -->
-  <section class="py-20 bg-white" data-aos="fade-up">
-    <div class="max-w-6xl mx-auto px-4">
-      <div class="grid lg:grid-cols-2 gap-10 items-center">
-        <div class="order-1">
-          <img src="assets/Open Reseller.png" alt="CPS Reload" class="w-full max-w-md mx-auto rounded-3xl shadow-2xl">
-        </div>
-        <div class="order-2">
-          <span class="inline-block px-4 py-2 rounded-full bg-blue-100 text-blue-700 text-sm font-semibold mb-4">Produk Tambahan</span>
-          <h2 class="text-4xl font-bold text-gray-800 mb-4">Jadi Agen Pulsa &amp; PPOB</h2>
-          <p class="text-gray-600 leading-8 mb-6">
-            Tambah penghasilan dengan menjadi <strong>Agen CPS Reload</strong>.
-            Nikmati layanan Pulsa, Paket Data, Token PLN, Top Up E-Wallet,
-            Voucher Game, hingga pembayaran tagihan dalam satu aplikasi.
-          </p>
-          <div class="grid grid-cols-2 gap-3 mb-8 text-sm text-gray-700">
-            <div class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-600"></i><span>Pulsa &amp; Paket Data</span></div>
-            <div class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-600"></i><span>Token PLN &amp; PPOB</span></div>
-            <div class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-600"></i><span>Top Up E-Wallet</span></div>
-            <div class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-600"></i><span>Voucher Game</span></div>
+    <!-- 9. KEBIJAKAN PRIVASI & 10. DISCLAIMER -->
+    <section id="legal" class="py-16 px-4">
+      <div class="max-w-5xl mx-auto info-panel p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-2">Informasi Legal</span>
+            <h2 class="text-3xl font-bold text-gray-900">Kebijakan Privasi &amp; Disclaimer</h2>
           </div>
-          <a href="https://wa.me/6281261233730?text=Halo+saya+mau+info+Agen+Pulsa+%26+PPOB" target="_blank" rel="noopener"
-             class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg transition">
-            Daftar Agen Sekarang
-          </a>
+          <div class="flex gap-2">
+            <button type="button" id="btnPrivasi" onclick="switchLegal('privasi')" class="legal-tab active">Kebijakan Privasi</button>
+            <button type="button" id="btnDisclaimer" onclick="switchLegal('disclaimer')" class="legal-tab">Disclaimer</button>
+          </div>
+        </div>
+
+        <div id="panelPrivasi" class="space-y-3 text-sm text-gray-600 leading-relaxed">
+          <p><strong>Kebijakan Privasi MSA Invitation:</strong> Informasi yang dikirimkan oleh pelanggan (seperti nama mempelai/keluarga, tanggal dan lokasi acara, foto/video, serta detail amplop digital) digunakan khusus untuk penyusunan dan pengelolaan halaman undangan yang dipesan.</p>
+          <p>Kami tidak memperjualbelikan data pribadi pelanggan kepada pihak ketiga. Situs ini dapat menggunakan layanan pihak ketiga seperti hosting, analitik, atau jaringan iklan yang dapat menggunakan cookie sesuai kebijakan masing-masing layanan.</p>
+        </div>
+
+        <div id="panelDisclaimer" class="hidden space-y-3 text-sm text-gray-600 leading-relaxed">
+          <p><strong>Disclaimer MSA Invitation:</strong> Ketepatan penulisan nama, gelar, jadwal acara, tautan lokasi, dan nomor rekening amplop digital merupakan tanggung jawab pihak pemesan yang mengirimkan data.</p>
+          <p>Foto, video, atau musik yang dikirimkan pelanggan diasumsikan telah memiliki izin penggunaan dari pemilik hak terkait. Tautan menuju layanan pihak ketiga (seperti WhatsApp, Google Maps, dan Shopee) berada di luar kendali langsung kami.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- 6. ARTIKEL / BLOG -->
-  <section id="blog" class="py-20 px-4" data-aos="fade-up">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center mb-12">
-        <span class="inline-block px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-3">Artikel &amp; Panduan</span>
-        <h2 class="text-3xl md:text-5xl font-bold text-gray-900">Tips &amp; Informasi Acara</h2>
-        <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Panduan praktis memilih tema, menyiapkan data, dan membagikan undangan digital.</p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-6">
-        <article class="info-panel p-6">
-          <span class="text-xs font-semibold text-amber-700">TIPS DESAIN</span>
-          <h3 class="text-xl font-bold mt-2 mb-3">Memilih Tema Sesuai Konsep Acara</h3>
-          <p class="text-sm text-gray-600 leading-relaxed">
-            Sesuaikan nuansa warna, adat, atau gaya minimalis dengan konsep acara agar undangan terlihat harmonis dan mudah dibaca di ponsel.
-          </p>
-        </article>
-
-        <article class="info-panel p-6">
-          <span class="text-xs font-semibold text-amber-700">PERSIAPAN DATA</span>
-          <h3 class="text-xl font-bold mt-2 mb-3">Checklist Sebelum Order Undangan</h3>
-          <p class="text-sm text-gray-600 leading-relaxed">
-            Siapkan nama mempelai/keluarga, jadwal acara, titik Google Maps, musik latar, serta foto/video agar proses pengerjaan berjalan cepat.
-          </p>
-        </article>
-
-        <article class="info-panel p-6">
-          <span class="text-xs font-semibold text-amber-700">ETIKA MENGUNDANG</span>
-          <h3 class="text-xl font-bold mt-2 mb-3">Cara Sopan Kirim Undangan Digital</h3>
-          <p class="text-sm text-gray-600 leading-relaxed">
-            Gunakan sapaan hangat dan cantumkan nama tamu pada tautan undangan agar setiap tamu merasa dihargai saat menerima undangan.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. TENTANG KAMI & 8. KONTAK -->
-  <section id="tentang" class="py-16 px-4 bg-white/75" data-aos="fade-up">
-    <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8">
-      <div class="info-panel p-8">
-        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-3">Tentang Kami</span>
-        <h2 class="text-3xl font-bold text-gray-900 mb-4">MSA Invitation</h2>
-        <p class="text-sm text-gray-600 leading-relaxed mb-4">
-          MSA Invitation hadir untuk membantu calon pengantin, keluarga, dan penyelenggara acara menghadirkan undangan website digital yang rapi, cepat diakses, dan mudah dibagikan.
-        </p>
-        <p class="text-sm text-gray-600 leading-relaxed">
-          Dengan dukungan berbagai pilihan tema dan fitur seperti RSVP, ucapan, galeri, serta Google Maps, kami mendampingi proses pemesanan hingga siap dibagikan.
-        </p>
-      </div>
-
-      <div id="kontak" class="info-panel p-8">
-        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-3">Kontak</span>
-        <h2 class="text-3xl font-bold text-gray-900 mb-4">Hubungi Tim Kami</h2>
-        <p class="text-sm text-gray-600 leading-relaxed mb-5">
-          Ada pertanyaan seputar paket harga, ketersediaan tema, program reseller, atau revisi? Hubungi kami melalui kanal resmi:
-        </p>
-        <div class="space-y-2.5 text-sm text-gray-700 mb-6">
-          <div><i class="fab fa-whatsapp text-green-600 mr-2"></i> WhatsApp: <strong>+62 812-6123-3730</strong></div>
-          <div><i class="fas fa-clock text-amber-600 mr-2"></i> Jam Layanan: Setiap hari, 08.00 – 22.00 WIB</div>
-        </div>
-        <a href="https://wa.me/6281261233730" target="_blank" rel="noopener"
-           class="inline-block px-6 py-3 rounded-xl bg-black text-white text-sm font-semibold hover:bg-gray-800">
-          Chat WhatsApp Sekarang
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. KEBIJAKAN PRIVASI & 10. DISCLAIMER -->
-  <section id="legal" class="py-16 px-4">
-    <div class="max-w-5xl mx-auto info-panel p-8">
-      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-        <div>
-          <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-2">Informasi Legal</span>
-          <h2 class="text-3xl font-bold text-gray-900">Kebijakan Privasi &amp; Disclaimer</h2>
-        </div>
-        <div class="flex gap-2">
-          <button type="button" id="btnPrivasi" onclick="switchLegal('privasi')" class="legal-tab active">Kebijakan Privasi</button>
-          <button type="button" id="btnDisclaimer" onclick="switchLegal('disclaimer')" class="legal-tab">Disclaimer</button>
-        </div>
-      </div>
-
-      <div id="panelPrivasi" class="space-y-3 text-sm text-gray-600 leading-relaxed">
-        <p><strong>Kebijakan Privasi MSA Invitation:</strong> Informasi yang dikirimkan oleh pelanggan (seperti nama mempelai/keluarga, tanggal dan lokasi acara, foto/video, serta detail amplop digital) digunakan khusus untuk penyusunan dan pengelolaan halaman undangan yang dipesan.</p>
-        <p>Kami tidak memperjualbelikan data pribadi pelanggan kepada pihak ketiga. Situs ini dapat menggunakan layanan pihak ketiga seperti hosting, analitik, atau jaringan iklan yang dapat menggunakan cookie sesuai kebijakan masing-masing layanan.</p>
-      </div>
-
-      <div id="panelDisclaimer" class="hidden space-y-3 text-sm text-gray-600 leading-relaxed">
-        <p><strong>Disclaimer MSA Invitation:</strong> Ketepatan penulisan nama, gelar, jadwal acara, tautan lokasi, dan nomor rekening amplop digital merupakan tanggung jawab pihak pemesan yang mengirimkan data.</p>
-        <p>Foto, video, atau musik yang dikirimkan pelanggan diasumsikan telah memiliki izin penggunaan dari pemilik hak terkait. Tautan menuju layanan pihak ketiga (seperti WhatsApp, Google Maps, dan Shopee) berada di luar kendali langsung kami.</p>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <!-- FOOTER -->
   <footer class="bg-gray-950 text-gray-300 py-10 px-4 text-sm">
     <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
       <p>© 2026 MSA Invitation. Seluruh hak cipta dilindungi.</p>
       <div class="flex flex-wrap justify-center gap-5 text-gray-400">
-        <a href="#tentang" class="hover:text-white">Tentang Kami</a>
-        <a href="#kontak" class="hover:text-white">Kontak</a>
-        <a href="#legal" onclick="switchLegal('privasi')" class="hover:text-yellow-300">Kebijakan Privasi</a>
-        <a href="#legal" onclick="switchLegal('disclaimer')" class="hover:text-yellow-300">Disclaimer</a>
+        <button type="button" onclick="bukaBagian('tentang', true)" class="hover:text-white">Tentang Kami</button>
+        <button type="button" onclick="bukaBagian('kontak', true)" class="hover:text-white">Kontak</button>
+        <button type="button" onclick="bukaBagian('legal', true); switchLegal('privasi');" class="hover:text-yellow-300">Kebijakan Privasi</button>
+        <button type="button" onclick="bukaBagian('legal', true); switchLegal('disclaimer');" class="hover:text-yellow-300">Disclaimer</button>
       </div>
     </div>
   </footer>
@@ -647,6 +661,65 @@
   <script src="assets/script.js"></script>
   <script>
     AOS.init({ once: true, duration: 700 });
+
+    const bagianLanjutan = document.getElementById('bagian-lanjutan');
+    const allExtraSections = bagianLanjutan ? Array.from(bagianLanjutan.children) : [];
+
+    function setActiveMenu(targetId) {
+      const mapMenu = {
+        'beranda': 'beranda',
+        'katalog-section': 'katalog',
+        'paket': 'paket',
+        'porto': 'porto',
+        'reseller': 'reseller',
+        'blog': 'blog',
+        'kontak': 'kontak'
+      };
+      const activeKey = mapMenu[targetId] || 'beranda';
+      document.querySelectorAll('.nav-link[data-menu]').forEach(btn => {
+        btn.classList.toggle('menu-active', btn.getAttribute('data-menu') === activeKey);
+      });
+    }
+
+    function bukaBagian(targetId, scrollKeTarget = false) {
+      setActiveMenu(targetId);
+
+      // Jika klik Beranda atau Tema, sembunyikan bagian lanjutan agar kembali ringkas sampai tema
+      if (targetId === 'beranda' || targetId === 'katalog-section') {
+        if (bagianLanjutan) bagianLanjutan.classList.add('hidden');
+        const el = document.getElementById(targetId);
+        if (el && scrollKeTarget) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        return;
+      }
+
+      // Tampilkan bagian lanjutan, lalu tampilkan hanya section yang dipilih
+      if (bagianLanjutan) bagianLanjutan.classList.remove('hidden');
+      allExtraSections.forEach(sec => {
+        const containsTarget = sec.id === targetId || sec.querySelector('#' + targetId) !== null;
+        sec.classList.toggle('hidden', !containsTarget);
+      });
+
+      if (typeof AOS !== 'undefined') {
+        AOS.refreshHard();
+      }
+
+      const targetEl = document.getElementById(targetId);
+      if (targetEl && scrollKeTarget) {
+        setTimeout(() => {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      }
+    }
+
+    function tampilkanSemuaBagian() {
+      if (bagianLanjutan) bagianLanjutan.classList.remove('hidden');
+      allExtraSections.forEach(sec => sec.classList.remove('hidden'));
+      if (typeof AOS !== 'undefined') AOS.refreshHard();
+      const firstExtra = document.getElementById('paket');
+      if (firstExtra) firstExtra.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
 
     const menuBtn = document.getElementById('menuBtn');
     const mobileMenu = document.getElementById('mobileMenu');

@@ -20,6 +20,10 @@ body{
   background: #fff;
 }
 
+section[id]{
+  scroll-margin-top: 84px;
+}
+
 /* =========================
    HEADING PREMIUM
 ========================= */
@@ -29,7 +33,7 @@ h2,
 h3,
 .logo-font{
   font-family: 'Cormorant Garamond', serif;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
   line-height: 1.2;
 }
 
@@ -54,14 +58,40 @@ a{
   transition: all 0.3s ease;
 }
 
-/* =========================
-   TEXT GRADIENT
-========================= */
-
 .text-gradient{
   background: linear-gradient(135deg, #d97706, #b45309);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* =========================
+   NAVBAR & MENU
+========================= */
+
+.nav-link{
+  position: relative;
+  color: #4b5563;
+  font-weight: 500;
+  padding: 6px 2px;
+}
+
+.nav-link:hover{
+  color: #111827;
+}
+
+.nav-link::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #d97706;
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover::after{
+  width: 100%;
 }
 
 /* =========================
@@ -71,9 +101,9 @@ a{
 .btn-filter{
   padding: 10px 18px;
   border-radius: 999px;
-  background: rgba(255,255,255,0.7);
+  background: rgba(255,255,255,0.78);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.4);
+  border: 1px solid rgba(0,0,0,0.08);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -81,13 +111,13 @@ a{
 }
 
 .btn-filter:hover{
-  background: #000;
+  background: #111827;
   color: #fff;
   transform: translateY(-2px);
 }
 
 .btn-filter.active{
-  background: #000;
+  background: #111827;
   color: #fff;
   box-shadow: 0 10px 25px rgba(0,0,0,0.15);
 }
@@ -101,7 +131,7 @@ a{
   padding: 14px 18px;
   border-radius: 16px;
   border: 1px solid rgba(0,0,0,0.08);
-  background: rgba(255,255,255,0.8);
+  background: rgba(255,255,255,0.85);
   backdrop-filter: blur(12px);
   outline: none;
   transition: all 0.3s ease;
@@ -109,11 +139,11 @@ a{
 
 .search-box input:focus{
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(0,0,0,0.05);
+  box-shadow: 0 0 0 4px rgba(217,119,6,0.12);
 }
 
 /* =========================
-   CARD
+   CARD & KATALOG GRID
 ========================= */
 
 .hover-card{
@@ -123,8 +153,6 @@ a{
 .hover-card:hover{
   transform: translateY(-5px);
 }
-
-/* CARD TEMA */
 
 .card-tema{
   overflow: hidden;
@@ -136,44 +164,26 @@ a{
   border-radius: 20px;
 }
 
-/* =========================
-   KATALOG GRID
-========================= */
-
 #katalog{
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
 
-/* =========================
-   TABLET
-========================= */
-
 @media (max-width: 1024px){
-
   #katalog{
     grid-template-columns: repeat(3, 1fr);
     gap: 16px;
   }
-
 }
 
-/* =========================
-   MOBILE
-========================= */
-
 @media (max-width: 768px){
-
   #katalog{
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
   }
 
-  .card-tema{
-    border-radius: 14px;
-  }
-
+  .card-tema,
   .card-tema img{
     border-radius: 14px;
   }
@@ -193,15 +203,9 @@ a{
     padding: 12px 14px;
     font-size: 14px;
   }
-
 }
 
-/* =========================
-   SMALL MOBILE
-========================= */
-
 @media (max-width: 480px){
-
   #katalog{
     gap: 8px;
   }
@@ -209,7 +213,6 @@ a{
   .card-tema h3{
     font-size: 11px;
   }
-
 }
 
 /* =========================
@@ -222,23 +225,17 @@ a{
   gap: 10px;
 }
 
-/* Laptop */
 @media (max-width: 1200px){
-
   #portoList{
     grid-template-columns: repeat(5, 1fr);
   }
-
 }
 
-/* Mobile */
 @media (max-width: 768px){
-
   #portoList{
     grid-template-columns: repeat(3, 1fr);
     gap: 6px;
   }
-
 }
 
 /* =========================
@@ -247,7 +244,7 @@ a{
 
 #paket{
   position: relative;
-  padding: 120px 20px;
+  padding: 110px 20px;
   background:
     radial-gradient(circle at top right, rgba(250,204,21,0.08), transparent 25%),
     radial-gradient(circle at bottom left, rgba(0,0,0,0.05), transparent 30%),
@@ -255,10 +252,8 @@ a{
   overflow: hidden;
 }
 
-/* TITLE */
-
 #paket h2{
-  font-size: clamp(42px, 5vw, 68px);
+  font-size: clamp(40px, 5vw, 66px);
   line-height: 1.1;
   letter-spacing: -1px;
 }
@@ -267,13 +262,9 @@ a{
   font-size: 17px;
 }
 
-/* GRID */
-
 #paket .grid{
   margin-top: 30px;
 }
-
-/* CARD */
 
 .paket-card{
   position: relative;
@@ -287,41 +278,28 @@ a{
   transform: translateY(-12px);
 }
 
-/* BASIC & PRIORITAS */
-
 .paket-card.white-card{
-  background: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.88);
   border: 1px solid rgba(0,0,0,0.06);
   box-shadow:
     0 10px 30px rgba(0,0,0,0.05),
     inset 0 1px 0 rgba(255,255,255,0.6);
 }
 
-/* PREMIUM */
-
 .paket-card.active{
-  background:
-    linear-gradient(135deg,#0f0f0f,#1f1f1f);
+  background: linear-gradient(135deg,#0f0f0f,#1f1f1f);
   border: 1px solid rgba(250,204,21,0.25);
-
-  box-shadow:
-    0 25px 80px rgba(0,0,0,0.35);
-
-  transform: scale(1.06);
+  box-shadow: 0 25px 80px rgba(0,0,0,0.35);
+  transform: scale(1.05);
 }
-
-/* GLOW */
 
 .paket-card.active::before{
   content: "";
   position: absolute;
   inset: -100px;
-  background:
-    radial-gradient(circle, rgba(250,204,21,0.15), transparent 60%);
+  background: radial-gradient(circle, rgba(250,204,21,0.15), transparent 60%);
   z-index: 0;
 }
-
-/* BADGE */
 
 .best-badge{
   position: absolute;
@@ -338,8 +316,6 @@ a{
   box-shadow: 0 10px 20px rgba(250,204,21,0.3);
 }
 
-/* PRICE */
-
 .paket-price{
   display: flex;
   align-items: center;
@@ -355,22 +331,18 @@ a{
 }
 
 .paket-price span{
-  font-size: clamp(48px,5vw,68px);
+  font-size: clamp(46px,5vw,66px);
   font-weight: 900;
   line-height: 1;
   letter-spacing: -2px;
 }
 
-/* PREMIUM PRICE */
-
 .paket-card.active .paket-price span{
   color: #facc15;
 }
 
-/* LIST */
-
 .paket-list{
-  margin-top: 35px;
+  margin-top: 28px;
 }
 
 .paket-list li{
@@ -381,8 +353,6 @@ a{
   transform: translateX(5px);
 }
 
-/* BUTTON */
-
 .paket-btn{
   position: relative;
   overflow: hidden;
@@ -392,37 +362,17 @@ a{
 }
 
 .paket-btn:hover{
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
-
-.paket-btn::before{
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 100%;
-  height: 100%;
-  background: rgba(255,255,255,0.18);
-  transition: .5s;
-}
-
-.paket-btn:hover::before{
-  left: 120%;
-}
-
-/* PREMIUM BUTTON */
 
 .active-btn{
   background: #facc15 !important;
   color: #000 !important;
 }
 
-/* MOBILE */
-
 @media(max-width:768px){
-
   #paket{
-    padding: 90px 16px;
+    padding: 85px 16px;
   }
 
   .paket-card.active{
@@ -430,9 +380,8 @@ a{
   }
 
   #paket h2{
-    font-size: 42px;
+    font-size: 40px;
   }
-
 }
 
 /* =========================
@@ -440,17 +389,9 @@ a{
 ========================= */
 
 @keyframes float {
-  0%{
-    transform: translateY(0);
-  }
-
-  50%{
-    transform: translateY(-12px);
-  }
-
-  100%{
-    transform: translateY(0);
-  }
+  0%{ transform: translateY(0); }
+  50%{ transform: translateY(-12px); }
+  100%{ transform: translateY(0); }
 }
 
 .animate-float{
@@ -469,18 +410,15 @@ a{
   z-index: -1;
 }
 
-/* Mobile */
 @media(max-width:768px){
-
   .hero-phone{
     width: 260px !important;
     margin: 40px auto 0;
   }
-
 }
 
 /* =========================
-   BLOG, TENTANG, KONTAK & LEGAL
+   PANEL TAMBAHAN & LEGAL TAB
 ========================= */
 
 .info-panel{

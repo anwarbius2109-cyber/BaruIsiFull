@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MSA Invitation — Undangan Website Digital Modern &amp; Elegan</title>
-  <meta name="description" content="Pilih tema undangan digital elegan &amp; modern. Proses ekspres, fitur lengkap, paket harga transparan, artikel tips, dan layanan terpercaya.">
+  <meta name="description" content="Pilih tema undangan digital elegan &amp; modern. Proses ekspres, fitur lengkap, paket harga, program reseller, artikel, dan layanan terpercaya.">
 
   <!-- WA Preview -->
   <meta property="og:title" content="MSA Invitation" />
@@ -26,62 +26,63 @@
 
 <body class="relative min-h-screen bg-gradient-to-br from-[#FFF8F2] via-[#F7E7CE] to-[#EADBC8] overflow-x-hidden">
 
-  <!-- GLOW -->
+  <!-- BACKGROUND GLOW -->
   <div class="fixed inset-0 overflow-hidden -z-10 pointer-events-none">
     <div class="absolute top-[-100px] left-[-100px] w-[400px] h-[400px] bg-[#D4AF37]/20 rounded-full blur-3xl"></div>
     <div class="absolute bottom-[-120px] right-[-120px] w-[400px] h-[400px] bg-pink-200/20 rounded-full blur-3xl"></div>
   </div>
 
-  <!-- NAVBAR -->
-  <header class="fixed top-0 left-0 w-full bg-white/85 backdrop-blur shadow z-50">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
-      <!-- LOGO -->
-      <a href="#hero" class="flex items-center gap-2">
-        <img src="assets/logo/MSA H.png" alt="logo" class="w-8 h-8 object-contain">
-        <span class="logo-font font-bold text-sm md:text-lg text-gray-900">MSA Invitation</span>
+  <!-- NAVBAR RAPI -->
+  <header class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur border-b border-amber-100 shadow-sm z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center gap-4">
+      <a href="#beranda" class="flex items-center gap-2.5 shrink-0">
+        <img src="assets/logo/MSA H.png" alt="MSA Invitation" class="w-8 h-8 object-contain">
+        <span class="logo-font font-bold text-base md:text-xl text-gray-900">MSA Invitation</span>
       </a>
 
-      <!-- MENU DESKTOP -->
-      <nav class="hidden md:flex items-center gap-5 text-sm">
-        <a href="#hero" class="hover:text-black text-gray-600">Beranda</a>
-        <a href="#katalog-section" class="hover:text-black text-gray-600">Katalog</a>
-        <a href="#paket" class="hover:text-black text-gray-600">Paket Harga</a>
-        <a href="#blog" class="hover:text-black text-gray-600">Artikel</a>
-        <a href="#tentang" class="hover:text-black text-gray-600">Tentang Kami</a>
-        <a href="#kontak" class="hover:text-black text-gray-600">Kontak</a>
+      <nav class="hidden lg:flex items-center gap-5 text-sm">
+        <a href="#beranda" class="nav-link">Beranda</a>
+        <a href="#katalog-section" class="nav-link">Katalog</a>
+        <a href="#paket" class="nav-link">Paket</a>
+        <a href="#porto" class="nav-link">Porto</a>
+        <a href="#reseller" class="nav-link">Reseller</a>
+        <a href="#blog" class="nav-link">Blog</a>
+        <a href="#kontak" class="nav-link">Kontak</a>
         <a href="https://wa.me/6281261233730" target="_blank" rel="noopener"
-           class="bg-black text-white px-4 py-2 rounded-full hover:bg-gray-800 transition">
+           class="bg-black text-white px-4 py-2 rounded-full font-semibold hover:bg-gray-800 transition">
           Order
         </a>
       </nav>
 
-      <!-- BUTTON MOBILE -->
-      <button id="menuBtn" type="button" class="md:hidden text-2xl">☰</button>
+      <button id="menuBtn" type="button" aria-label="Menu" class="lg:hidden text-2xl text-gray-800 px-2 py-1">
+        ☰
+      </button>
     </div>
 
-    <!-- MOBILE MENU -->
-    <div id="mobileMenu" class="hidden md:hidden bg-white border-t px-4 py-4 space-y-3 text-sm">
-      <a href="#hero" onclick="tutupMenu()" class="block text-gray-700">Beranda</a>
-      <a href="#katalog-section" onclick="tutupMenu()" class="block text-gray-700">Katalog Undangan</a>
-      <a href="#paket" onclick="tutupMenu()" class="block text-gray-700">Paket Harga</a>
-      <a href="#blog" onclick="tutupMenu()" class="block text-gray-700">Artikel / Blog</a>
-      <a href="#tentang" onclick="tutupMenu()" class="block text-gray-700">Tentang Kami</a>
-      <a href="#kontak" onclick="tutupMenu()" class="block text-gray-700">Kontak</a>
-      <a href="#legal" onclick="tutupMenu()" class="block text-gray-700">Kebijakan Privasi &amp; Disclaimer</a>
+    <!-- MOBILE / TABLET MENU -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 py-4 space-y-2.5 text-sm">
+      <a href="#beranda" onclick="tutupMenu()" class="block py-1.5 text-gray-700 hover:text-black">Beranda</a>
+      <a href="#katalog-section" onclick="tutupMenu()" class="block py-1.5 text-gray-700 hover:text-black">Katalog Undangan</a>
+      <a href="#paket" onclick="tutupMenu()" class="block py-1.5 text-gray-700 hover:text-black">Paket Harga</a>
+      <a href="#porto" onclick="tutupMenu()" class="block py-1.5 text-gray-700 hover:text-black">Portfolio</a>
+      <a href="#reseller" onclick="tutupMenu()" class="block py-1.5 text-gray-700 hover:text-black">Program Reseller</a>
+      <a href="#blog" onclick="tutupMenu()" class="block py-1.5 text-gray-700 hover:text-black">Artikel / Blog</a>
+      <a href="#tentang" onclick="tutupMenu()" class="block py-1.5 text-gray-700 hover:text-black">Tentang Kami</a>
+      <a href="#kontak" onclick="tutupMenu()" class="block py-1.5 text-gray-700 hover:text-black">Kontak</a>
+      <a href="#legal" onclick="tutupMenu()" class="block py-1.5 text-gray-700 hover:text-black">Kebijakan Privasi &amp; Disclaimer</a>
       <a href="https://wa.me/6281261233730" target="_blank" rel="noopener"
-         class="block text-center bg-black text-white py-2 rounded-full">
-        Order
+         class="block text-center bg-black text-white py-2.5 rounded-full font-semibold mt-2">
+        Order via WhatsApp
       </a>
     </div>
   </header>
 
-  <!-- 1. BERANDA / HERO -->
-  <section id="hero" class="relative overflow-hidden pt-20">
+  <!-- 1. BERANDA -->
+  <section id="beranda" class="relative overflow-hidden pt-20">
     <div class="absolute top-20 right-0 w-96 h-96 bg-amber-200/30 blur-3xl rounded-full pointer-events-none"></div>
 
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-14 lg:py-24">
       <div class="grid lg:grid-cols-2 gap-14 items-center">
-        <!-- LEFT -->
         <div data-aos="fade-right" class="flex flex-col items-center lg:items-start text-center lg:text-left">
           <span class="inline-flex items-center gap-2 bg-amber-100 text-amber-700 px-4 py-2 rounded-full text-sm font-semibold mb-5">
             ✨ Vendor Undangan Website Digital Terpercaya
@@ -89,9 +90,7 @@
 
           <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-gray-900">
             Undangan Website Digital
-            <span class="block text-amber-600">
-              Modern, Elegan &amp; Praktis
-            </span>
+            <span class="block text-amber-600">Modern, Elegan &amp; Praktis</span>
           </h1>
 
           <p class="mt-6 text-lg text-gray-600 leading-relaxed max-w-xl">
@@ -100,7 +99,6 @@
             dibagikan ke seluruh tamu undangan.
           </p>
 
-          <!-- Keunggulan -->
           <div class="grid grid-cols-2 gap-4 mt-8 w-full max-w-md">
             <div class="flex items-center justify-center lg:justify-start gap-3">
               <i class="fas fa-check-circle text-green-500"></i>
@@ -120,7 +118,6 @@
             </div>
           </div>
 
-          <!-- CTA -->
           <div class="flex flex-wrap justify-center lg:justify-start gap-4 mt-10">
             <a href="#katalog-section"
                class="px-7 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-white font-semibold shadow-lg hover:scale-105 transition">
@@ -133,7 +130,6 @@
           </div>
         </div>
 
-        <!-- RIGHT -->
         <div class="flex justify-center lg:justify-end" data-aos="fade-left">
           <div class="relative">
             <div class="hero-glow"></div>
@@ -151,8 +147,8 @@
     </div>
   </section>
 
-  <!-- FITUR -->
-  <section class="pt-16 pb-10" data-aos="fade-up">
+  <!-- FITUR A-Z -->
+  <section class="pt-14 pb-10" data-aos="fade-up">
     <div class="max-w-6xl mx-auto px-4">
       <h2 class="text-3xl md:text-4xl font-semibold text-center mb-12 max-w-3xl mx-auto leading-snug">
         <span class="text-gradient">MSA Invitation</span> menyediakan
@@ -160,52 +156,52 @@
       </h2>
 
       <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6">
-        <div class="p-5 rounded-2xl border bg-white/70 backdrop-blur hover:shadow-lg transition text-center">
+        <div class="p-5 rounded-2xl border bg-white/75 backdrop-blur hover:shadow-lg transition text-center">
           <div class="w-12 h-12 mx-auto flex items-center justify-center bg-pink-100 text-pink-600 rounded-2xl mb-3 text-xl">
             <i class="fas fa-envelope-open-text"></i>
           </div>
           <h3 class="text-sm md:text-lg font-semibold mb-2">Tema Elegan</h3>
-          <p class="text-xs md:text-sm text-gray-600 leading-relaxed">300+ tema modern &amp; premium.</p>
+          <p class="text-xs md:text-sm text-gray-600">300+ tema modern &amp; premium.</p>
         </div>
 
-        <div class="p-5 rounded-2xl border bg-white/70 backdrop-blur hover:shadow-lg transition text-center">
+        <div class="p-5 rounded-2xl border bg-white/75 backdrop-blur hover:shadow-lg transition text-center">
           <div class="w-12 h-12 mx-auto flex items-center justify-center bg-blue-100 text-blue-600 rounded-2xl mb-3 text-xl">
             <i class="fas fa-calendar-check"></i>
           </div>
           <h3 class="text-sm md:text-lg font-semibold mb-2">RSVP</h3>
-          <p class="text-xs md:text-sm text-gray-600 leading-relaxed">Pantau kehadiran tamu otomatis.</p>
+          <p class="text-xs md:text-sm text-gray-600">Pantau kehadiran tamu otomatis.</p>
         </div>
 
-        <div class="p-5 rounded-2xl border bg-white/70 backdrop-blur hover:shadow-lg transition text-center">
+        <div class="p-5 rounded-2xl border bg-white/75 backdrop-blur hover:shadow-lg transition text-center">
           <div class="w-12 h-12 mx-auto flex items-center justify-center bg-purple-100 text-purple-600 rounded-2xl mb-3 text-xl">
             <i class="fas fa-image"></i>
           </div>
           <h3 class="text-sm md:text-lg font-semibold mb-2">Galeri</h3>
-          <p class="text-xs md:text-sm text-gray-600 leading-relaxed">Foto &amp; video prewedding.</p>
+          <p class="text-xs md:text-sm text-gray-600">Foto &amp; video prewedding.</p>
         </div>
 
-        <div class="p-5 rounded-2xl border bg-white/70 backdrop-blur hover:shadow-lg transition text-center">
+        <div class="p-5 rounded-2xl border bg-white/75 backdrop-blur hover:shadow-lg transition text-center">
           <div class="w-12 h-12 mx-auto flex items-center justify-center bg-green-100 text-green-600 rounded-2xl mb-3 text-xl">
             <i class="fas fa-map-marker-alt"></i>
           </div>
           <h3 class="text-sm md:text-lg font-semibold mb-2">Maps</h3>
-          <p class="text-xs md:text-sm text-gray-600 leading-relaxed">Navigasi lokasi langsung.</p>
+          <p class="text-xs md:text-sm text-gray-600">Navigasi lokasi langsung.</p>
         </div>
 
-        <div class="p-5 rounded-2xl border bg-white/70 backdrop-blur hover:shadow-lg transition text-center">
+        <div class="p-5 rounded-2xl border bg-white/75 backdrop-blur hover:shadow-lg transition text-center">
           <div class="w-12 h-12 mx-auto flex items-center justify-center bg-yellow-100 text-yellow-600 rounded-2xl mb-3 text-xl">
             <i class="fas fa-music"></i>
           </div>
           <h3 class="text-sm md:text-lg font-semibold mb-2">Musik</h3>
-          <p class="text-xs md:text-sm text-gray-600 leading-relaxed">Musik latar favorit.</p>
+          <p class="text-xs md:text-sm text-gray-600">Musik latar favorit.</p>
         </div>
 
-        <div class="p-5 rounded-2xl border bg-white/70 backdrop-blur hover:shadow-lg transition text-center">
+        <div class="p-5 rounded-2xl border bg-white/75 backdrop-blur hover:shadow-lg transition text-center">
           <div class="w-12 h-12 mx-auto flex items-center justify-center bg-indigo-100 text-indigo-600 rounded-2xl mb-3 text-xl">
             <i class="fas fa-feather"></i>
           </div>
           <h3 class="text-sm md:text-lg font-semibold mb-2">Ucapan</h3>
-          <p class="text-xs md:text-sm text-gray-600 leading-relaxed">Kirim doa &amp; ucapan online.</p>
+          <p class="text-xs md:text-sm text-gray-600">Kirim doa &amp; ucapan online.</p>
         </div>
       </div>
     </div>
@@ -218,7 +214,6 @@
       <p class="text-gray-500 mt-2">Klik preview untuk lihat demo</p>
     </div>
 
-    <!-- FILTER -->
     <div id="kategori" class="max-w-6xl mx-auto px-4 mb-8 flex gap-3 flex-wrap justify-center">
       <button onclick="filterKategori('all')" data-kategori="all" class="btn-filter active">Semua</button>
       <button onclick="filterKategori('tanpafoto')" data-kategori="tanpafoto" class="btn-filter">Tanpa Foto</button>
@@ -230,12 +225,11 @@
       <button onclick="filterKategori('party&dinner')" data-kategori="party&dinner" class="btn-filter">Party &amp; Dinner</button>
     </div>
 
-    <!-- SEARCH & GRID -->
     <div class="max-w-6xl mx-auto px-4 pb-10">
       <div class="search-box mb-5">
         <input type="text" id="search" placeholder="Cari tema, warna, adat...">
       </div>
-      <div id="katalog" class="scroll-mt-36"></div>
+      <div id="katalog"></div>
     </div>
   </section>
 
@@ -263,7 +257,7 @@
           <p class="text-sm text-gray-500 mb-6">Masa aktif 3 bulan</p>
 
           <div class="border-t pt-5">
-            <h4 class="text-xs font-bold tracking-widest text-yellow-600 uppercase mb-4 text-center lg:text-left">Fitur Utama</h4>
+            <h4 class="text-xs font-bold tracking-widest text-yellow-600 uppercase mb-4">Fitur Utama</h4>
             <ul class="paket-list grid grid-cols-2 gap-x-4 gap-y-3 text-[14px] text-gray-700 text-left">
               <li>✅ Unlimited Tamu</li>
               <li>✅ RSVP &amp; Ucapan</li>
@@ -275,7 +269,7 @@
           </div>
 
           <div class="border-t mt-6 pt-5">
-            <h4 class="text-xs font-bold tracking-widest text-yellow-600 uppercase mb-4 text-center lg:text-left">Bonus</h4>
+            <h4 class="text-xs font-bold tracking-widest text-yellow-600 uppercase mb-4">Bonus</h4>
             <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-left text-gray-700">
               <li>🎁 Max. 5x Revisi</li>
               <li>🎁 Konsultasi</li>
@@ -302,7 +296,7 @@
             <p class="text-sm text-gray-300 mb-6">Masa aktif 6 bulan</p>
 
             <div class="border-t border-yellow-400/20 pt-5">
-              <h4 class="text-xs font-bold tracking-[3px] text-yellow-300 uppercase mb-4 text-center lg:text-left">Fitur Premium</h4>
+              <h4 class="text-xs font-bold tracking-[3px] text-yellow-300 uppercase mb-4">Fitur Premium</h4>
               <ul class="paket-list grid grid-cols-2 gap-x-4 gap-y-3 text-[14px] text-white text-left">
                 <li>✅ Unlimited Tamu</li>
                 <li>✅ RSVP &amp; Ucapan</li>
@@ -314,7 +308,7 @@
             </div>
 
             <div class="border-t border-yellow-400/20 mt-6 pt-5">
-              <h4 class="text-xs font-bold tracking-[3px] text-yellow-300 uppercase mb-4 text-center lg:text-left">Bonus</h4>
+              <h4 class="text-xs font-bold tracking-[3px] text-yellow-300 uppercase mb-4">Bonus</h4>
               <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-left text-gray-200">
                 <li>🎁 Max. 10x Revisi</li>
                 <li>🎁 Prioritas</li>
@@ -341,7 +335,7 @@
           <p class="text-sm text-gray-500 mb-6">Masa aktif 12 bulan</p>
 
           <div class="border-t pt-5">
-            <h4 class="text-xs font-bold tracking-[3px] uppercase text-yellow-600 mb-4 text-center lg:text-left">Fitur Lengkap</h4>
+            <h4 class="text-xs font-bold tracking-[3px] uppercase text-yellow-600 mb-4">Fitur Lengkap</h4>
             <ul class="paket-list grid grid-cols-2 gap-x-4 gap-y-3 text-[14px] text-gray-700 text-left">
               <li>✅ Unlimited Tamu</li>
               <li>✅ RSVP &amp; Ucapan</li>
@@ -356,7 +350,7 @@
           </div>
 
           <div class="border-t mt-6 pt-5">
-            <h4 class="text-xs font-bold tracking-[3px] uppercase text-yellow-600 mb-4 text-center lg:text-left">Bonus Eksklusif</h4>
+            <h4 class="text-xs font-bold tracking-[3px] uppercase text-yellow-600 mb-4">Bonus Eksklusif</h4>
             <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-left text-gray-700">
               <li>🎁 Bebas Revisi</li>
               <li>🎁 Prioritas</li>
@@ -410,7 +404,7 @@
     </div>
   </section>
 
-  <!-- PORTOFOLIO -->
+  <!-- 4. PORTOFOLIO -->
   <section id="porto" class="max-w-6xl mx-auto px-4 py-16" data-aos="fade-up">
     <h2 class="text-2xl font-bold text-center mb-10">Portfolio Kami</h2>
     <p class="text-center max-w-2xl mx-auto opacity-80">Hasil Undangan Digital Yang Kami Buat Dengan Sepenuh Hati</p>
@@ -429,6 +423,55 @@
       <button id="prevPorto" type="button" class="px-4 py-2 rounded-full border hover:bg-gray-100 transition">← Prev</button>
       <span id="pageInfo" class="text-sm font-medium"></span>
       <button id="nextPorto" type="button" class="px-4 py-2 rounded-full border hover:bg-gray-100 transition">Next →</button>
+    </div>
+  </section>
+
+  <!-- 5. PROGRAM RESELLER (DIKEMBALIKAN) -->
+  <section id="reseller" class="py-20 px-4 bg-[#FFF3DF]/80 border-y border-amber-100" data-aos="fade-up">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="order-1">
+          <img src="assets/reseller.png" alt="Gabung Menjadi Reseller Undangan Website"
+               class="w-full max-w-md mx-auto rounded-3xl shadow-2xl hover:scale-105 transition duration-500">
+        </div>
+
+        <div class="order-2 text-center lg:text-left">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-semibold mb-4">
+            Program Reseller
+          </span>
+
+          <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">
+            Bangun Bisnis Undangan Website
+          </h2>
+
+          <p class="text-gray-600 leading-relaxed mb-6">
+            Mulai bisnis <strong>Undangan Website Digital</strong> dengan brand Anda sendiri tanpa perlu bisa coding atau desain. Kami yang mengerjakan, Anda cukup fokus memasarkan dan mendapatkan keuntungan.
+          </p>
+
+          <ul class="space-y-3 text-sm md:text-base text-gray-700 mb-8 inline-block text-left">
+            <li class="flex items-center gap-2.5">
+              <span class="text-emerald-600 font-bold">✓</span>
+              <span>Profit menarik setiap order</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-emerald-600 font-bold">✓</span>
+              <span>150+ tema premium siap jual</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-emerald-600 font-bold">✓</span>
+              <span>Pengerjaan cepat &amp; support penuh</span>
+            </li>
+          </ul>
+
+          <div class="mt-2">
+            <a href="https://wa.me/6281261233730?text=Halo+Admin,+saya+mau+gabung+Program+Reseller+Undangan+Website"
+               target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg transition hover:scale-105">
+              <span>💚 Gabung Reseller</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -491,7 +534,7 @@
     </div>
   </section>
 
-  <!-- 4. ARTIKEL / BLOG -->
+  <!-- 6. ARTIKEL / BLOG -->
   <section id="blog" class="py-20 px-4" data-aos="fade-up">
     <div class="max-w-6xl mx-auto">
       <div class="text-center mb-12">
@@ -528,10 +571,9 @@
     </div>
   </section>
 
-  <!-- 5. TENTANG KAMI & 6. KONTAK -->
+  <!-- 7. TENTANG KAMI & 8. KONTAK -->
   <section id="tentang" class="py-16 px-4 bg-white/75" data-aos="fade-up">
     <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8">
-      <!-- TENTANG KAMI -->
       <div class="info-panel p-8">
         <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-3">Tentang Kami</span>
         <h2 class="text-3xl font-bold text-gray-900 mb-4">MSA Invitation</h2>
@@ -543,12 +585,11 @@
         </p>
       </div>
 
-      <!-- KONTAK -->
       <div id="kontak" class="info-panel p-8">
         <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-3">Kontak</span>
         <h2 class="text-3xl font-bold text-gray-900 mb-4">Hubungi Tim Kami</h2>
         <p class="text-sm text-gray-600 leading-relaxed mb-5">
-          Ada pertanyaan seputar paket harga, ketersediaan tema, atau revisi? Hubungi kami melalui kanal resmi:
+          Ada pertanyaan seputar paket harga, ketersediaan tema, program reseller, atau revisi? Hubungi kami melalui kanal resmi:
         </p>
         <div class="space-y-2.5 text-sm text-gray-700 mb-6">
           <div><i class="fab fa-whatsapp text-green-600 mr-2"></i> WhatsApp: <strong>+62 812-6123-3730</strong></div>
@@ -562,7 +603,7 @@
     </div>
   </section>
 
-  <!-- 7. KEBIJAKAN PRIVASI & 8. DISCLAIMER -->
+  <!-- 9. KEBIJAKAN PRIVASI & 10. DISCLAIMER -->
   <section id="legal" class="py-16 px-4">
     <div class="max-w-5xl mx-auto info-panel p-8">
       <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
@@ -576,13 +617,11 @@
         </div>
       </div>
 
-      <!-- KONTEN KEBIJAKAN PRIVASI -->
       <div id="panelPrivasi" class="space-y-3 text-sm text-gray-600 leading-relaxed">
         <p><strong>Kebijakan Privasi MSA Invitation:</strong> Informasi yang dikirimkan oleh pelanggan (seperti nama mempelai/keluarga, tanggal dan lokasi acara, foto/video, serta detail amplop digital) digunakan khusus untuk penyusunan dan pengelolaan halaman undangan yang dipesan.</p>
         <p>Kami tidak memperjualbelikan data pribadi pelanggan kepada pihak ketiga. Situs ini dapat menggunakan layanan pihak ketiga seperti hosting, analitik, atau jaringan iklan yang dapat menggunakan cookie sesuai kebijakan masing-masing layanan.</p>
       </div>
 
-      <!-- KONTEN DISCLAIMER -->
       <div id="panelDisclaimer" class="hidden space-y-3 text-sm text-gray-600 leading-relaxed">
         <p><strong>Disclaimer MSA Invitation:</strong> Ketepatan penulisan nama, gelar, jadwal acara, tautan lokasi, dan nomor rekening amplop digital merupakan tanggung jawab pihak pemesan yang mengirimkan data.</p>
         <p>Foto, video, atau musik yang dikirimkan pelanggan diasumsikan telah memiliki izin penggunaan dari pemilik hak terkait. Tautan menuju layanan pihak ketiga (seperti WhatsApp, Google Maps, dan Shopee) berada di luar kendali langsung kami.</p>
@@ -640,7 +679,6 @@
       }
     }
 
-    // Sinkronisasi hash kategori katalog
     document.querySelectorAll('[data-kategori]').forEach(btn => {
       btn.addEventListener('click', () => {
         const kategori = btn.getAttribute('data-kategori');

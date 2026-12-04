@@ -73,10 +73,13 @@ a{
   color: #4b5563;
   font-weight: 500;
   padding: 6px 2px;
+  cursor: pointer;
 }
 
-.nav-link:hover{
-  color: #111827;
+.nav-link:hover,
+.nav-link.menu-active{
+  color: #b45309;
+  font-weight: 700;
 }
 
 .nav-link::after{
@@ -90,7 +93,8 @@ a{
   transition: width 0.25s ease;
 }
 
-.nav-link:hover::after{
+.nav-link:hover::after,
+.nav-link.menu-active::after{
   width: 100%;
 }
 
@@ -244,7 +248,7 @@ a{
 
 #paket{
   position: relative;
-  padding: 110px 20px;
+  padding: 100px 20px;
   background:
     radial-gradient(circle at top right, rgba(250,204,21,0.08), transparent 25%),
     radial-gradient(circle at bottom left, rgba(0,0,0,0.05), transparent 30%),
@@ -372,7 +376,7 @@ a{
 
 @media(max-width:768px){
   #paket{
-    padding: 85px 16px;
+    padding: 80px 16px;
   }
 
   .paket-card.active{

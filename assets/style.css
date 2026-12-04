@@ -55,6 +55,16 @@ a{
 }
 
 /* =========================
+   TEXT GRADIENT
+========================= */
+
+.text-gradient{
+  background: linear-gradient(135deg, #d97706, #b45309);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =========================
    FILTER BUTTON
 ========================= */
 
@@ -201,6 +211,7 @@ a{
   }
 
 }
+
 /* =========================
    PORTO GRID
 ========================= */
@@ -229,6 +240,7 @@ a{
   }
 
 }
+
 /* =========================
    SECTION PAKET
 ========================= */
@@ -465,4 +477,33 @@ a{
     margin: 40px auto 0;
   }
 
+}
+
+/* =========================
+   BLOG, TENTANG, KONTAK & LEGAL
+========================= */
+
+.info-panel{
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 28px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.04);
+}
+
+.legal-tab{
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: #fff;
+  color: #374151;
+  cursor: pointer;
+}
+
+.legal-tab.active{
+  background: #111827;
+  color: #facc15;
+  border-color: #111827;
 }
